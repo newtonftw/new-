@@ -147,49 +147,9 @@ a {
 /* Logo */
 
 .flex-logo {
-  position: relative;
-  width: 226px;
+  display: block;
+  width: 177px;
   height: 62px;
-}
-
-.flex-logo__bg {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 63.493px;
-  height: 61.918px;
-  background: #000;
-  border-radius: 15px;
-}
-
-.flex-logo__mark {
-  position: absolute;
-  left: 9.29px;
-  top: 8.5px;
-  width: 44.921px;
-  height: 44.921px;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.flex-logo__mark img {
-  position: absolute;
-  height: 197.86%;
-  width: 197.79%;
-  left: -48.61%;
-  top: -36.56%;
-  max-width: none;
-}
-
-.flex-logo__word {
-  position: absolute;
-  left: 28.1px;
-  top: 4.25px;
-  width: 197.896px;
-  height: 52.813px;
-  border-radius: 20px;
-  object-fit: cover;
-  object-position: bottom;
 }
 
 /* Badge */
@@ -283,29 +243,19 @@ a {
 }
 
 .workflow {
-  position: relative;
-  width: 313px;
-  height: 46px;
-}
-
-.workflow__chips {
-  position: absolute;
-  top: 4px;
-  left: 0;
   display: flex;
   align-items: center;
-  gap: 20px;
 }
 
+/* The 30px connector sits centred in the 20px gap between two chips. */
 .workflow__link {
-  position: absolute;
-  top: 15px;
+  flex: none;
   width: 30px;
   height: 20px;
+  margin: 0 -5px;
 }
 
 .workflow__link--end {
-  top: 4px;
   height: 42px;
 }
 
@@ -429,7 +379,6 @@ a {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 312px;
   padding: 0 20px;
 }
 
@@ -447,6 +396,7 @@ a {
   line-height: 18px;
   letter-spacing: -0.021px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .social {

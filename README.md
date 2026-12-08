@@ -12,8 +12,8 @@ npm run dev
 
 ## Assets
 
-The images and icons need to be exported from Figma into `public/assets/`.
-See [`public/assets/README.md`](public/assets/README.md) for the exact file names.
+Images and icons live in `public/assets/` (exported from the Figma components).
+See [`public/assets/README.md`](public/assets/README.md) for the source of each file.
 
 ## Notes
 

@@ -1,17 +1,15 @@
-# Assets to add
+# Assets
 
-These images/icons come from the Figma frame "Onboarding - Account creation"
-(file `Flex-Saas-Dashboard`, node `2:3`). Export each layer from Figma and save it
-in this folder with **exactly** these names:
+Images and icons exported from the Figma components in the `Flex-Saas-Dashboard`
+file (page "Onboarding Screens").
 
-| File | Figma layer (node id) | Format |
-| --- | --- | --- |
-| `logo.png` | Flex Logo → `logo` (6:24) | PNG |
-| `flex-word.png` | Flex Logo → `Flex word` (6:25) | PNG |
-| `github.png` | `github_PNG40 1` (8:154) | PNG |
-| `flow-branch.svg` | `carbon:flow-branch` (6:55) | SVG |
-| `connector.svg` | workflow connector (6:92 / 6:93) | SVG |
-| `connector-end.svg` | workflow end connector (6:95) | SVG |
-| `google.svg` | Google `SVG` icon (8:123) | SVG |
-| `divider.svg` | `Line 2` divider (8:147 / 8:148) | SVG |
-| `eye-slash.svg` | `boxicons:eye-slash` (8:200 / 8:204) | SVG |
+| File | Figma component (node id) |
+| --- | --- |
+| `logo.png` | `Flex Logo` (31:605), exported at 2x |
+| `github.png` | `github_PNG40 1` (235:6735), exported at 2x |
+| `google.svg` | `SVG` (235:6732) |
+| `flow-branch.svg` | `carbon:flow-branch` (237:6742) |
+| `connector.svg` | `Frame 20` (237:6757) |
+| `connector-end.svg` | `Frame 22` (237:6762) |
+| `eye-slash.svg` | `boxicons:eye-slash` (237:6766) |
+| `divider.svg` | `Line 2` (238:6776) |

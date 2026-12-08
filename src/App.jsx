@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}`;
 
@@ -24,13 +24,7 @@ const STATS = [
 
 function FlexLogo() {
   return (
-    <div className="flex-logo" aria-label="Flex">
-      <div className="flex-logo__bg" />
-      <div className="flex-logo__mark">
-        <img src={asset("logo.png")} alt="" />
-      </div>
-      <img className="flex-logo__word" src={asset("flex-word.png")} alt="" />
-    </div>
+    <img className="flex-logo" src={asset("logo.png")} alt="Flex" width="177" height="62" />
   );
 }
 
@@ -42,22 +36,21 @@ function WorkflowCard() {
         <span>Example workflow</span>
       </div>
       <div className="workflow">
-        <div className="workflow__chips">
-          {WORKFLOW_STEPS.map((step) => (
-            <div key={step.label} className={`chip chip--${step.tone}`}>
+        {WORKFLOW_STEPS.map((step, i) => (
+          <Fragment key={step.label}>
+            <div className={`chip chip--${step.tone}`}>
               <span className="chip__dot" />
               <span className="chip__label">{step.label}</span>
             </div>
-          ))}
-        </div>
-        <img className="workflow__link" style={{ left: 87 }} src={asset("connector.svg")} alt="" />
-        <img className="workflow__link" style={{ left: 195 }} src={asset("connector.svg")} alt="" />
-        <img
-          className="workflow__link workflow__link--end"
-          style={{ left: 283 }}
-          src={asset("connector-end.svg")}
-          alt=""
-        />
+            {i < WORKFLOW_STEPS.length - 1 && (
+              <img
+                className={`workflow__link${i === WORKFLOW_STEPS.length - 2 ? " workflow__link--end" : ""}`}
+                src={asset(i === WORKFLOW_STEPS.length - 2 ? "connector-end.svg" : "connector.svg")}
+                alt=""
+              />
+            )}
+          </Fragment>
+        ))}
       </div>
     </div>
   );
