@@ -52,7 +52,7 @@
 .w-account strong {
   font-weight: 600;
   color: var(--text-strong);
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .w-cards {
@@ -322,4 +322,10 @@
   color: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .w-br {
+    display: none;
+  }
 }

@@ -716,6 +716,10 @@ a {
     padding: 0;
   }
 
+  .auth-error {
+    margin: -16px 0 0;
+  }
+
   .social__btn--google,
   .social__btn--github {
     padding-left: 16px;

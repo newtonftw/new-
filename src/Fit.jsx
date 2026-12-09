@@ -4,14 +4,15 @@ import { useEffect, useState } from "react";
 // height so it always fits; below DESKTOP_MIN the layout flows and scrolls like a normal page.
 const DESIGN_HEIGHT = 1024;
 const DESKTOP_MIN = 1100;
-const MIN_SCALE = 0.6;
-const MAX_SCALE = 1.25;
+const MIN_HEIGHT = 600; // shorter desktop windows scroll instead of shrinking the design further
+const MAX_SCALE = 2.5; // lets 1440p, 4K and ultrawide screens fill up
 
 function measure() {
   const w = window.innerWidth;
   const h = window.innerHeight;
-  if (w <= DESKTOP_MIN) return { w, h, scale: 1, flow: true };
-  const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, h / DESIGN_HEIGHT));
+  if (w <= DESKTOP_MIN || h < MIN_HEIGHT) return { w, h, scale: 1, flow: true };
+  // Never scale so far that the stage gets narrower than the desktop breakpoint (tall, narrow windows).
+  const scale = Math.min(MAX_SCALE, h / DESIGN_HEIGHT, w / (DESKTOP_MIN + 1));
   return { w, h, scale, flow: false };
 }
 

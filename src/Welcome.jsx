@@ -47,8 +47,8 @@ export default function Welcome({ user, onSignOut }) {
             <div className="w-heading">
               <h1>Welcome to Flex, {firstName}</h1>
               <p>
-                The AI-powered automation platfrom that runs your
-                <br />
+                The AI-powered automation platfrom that runs your{" "}
+                <br className="w-br" />
                 workflows, ao you don’t have to.
               </p>
               <p className="w-account">
