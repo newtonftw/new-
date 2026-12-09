@@ -32,7 +32,7 @@ const STATS = [
   { value: "$42.80", label: "AI Cost", color: "rgba(76, 217, 222, 0.93)" },
 ];
 
-export default function Welcome({ user, onSignOut }) {
+export default function Welcome({ user, onContinue, onSignOut }) {
   const firstName = user.name.split(/\s+/)[0];
 
   return (
@@ -78,8 +78,7 @@ export default function Welcome({ user, onSignOut }) {
               ))}
 
               <p className="w-setup">Setup takes about 3 minutes, Let’s go!</p>
-              {/* TODO: go to the next onboarding step (step 2 of 6). */}
-              <button type="button" className="submit">
+              <button type="button" className="submit" onClick={onContinue}>
                 Continue
               </button>
             </div>
