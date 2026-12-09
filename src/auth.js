@@ -23,10 +23,9 @@ export async function getSession() {
 
 export async function signOut() {
   try {
-    const r = await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
-    return r.ok;
+    await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
   } catch {
-    return false;
+    /* ignore */
   }
 }
 

@@ -23,9 +23,8 @@ export default function App() {
   }, []);
 
   const handleSignOut = async () => {
-    const ok = await signOut();
-    if (ok) setUser(null);
-    else window.alert("Couldn't sign out. Please try again.");
+    await signOut();
+    setUser(null);
   };
 
   if (checking) return null;

@@ -169,7 +169,7 @@ export function createSessionCookie(req, user) {
 }
 
 export function clearCookie(req, name) {
-  return `${name}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${isSecure(req) ? "; Secure" : ""}`;
+  return cookie(name, "", { maxAge: 0, secure: isSecure(req) });
 }
 
 export function readSession(req) {

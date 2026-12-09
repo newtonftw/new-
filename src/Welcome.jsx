@@ -37,11 +37,6 @@ export default function Welcome({ user, onSignOut }) {
 
   return (
     <div className="page">
-      {onSignOut && (
-        <button type="button" className="w-signout" onClick={onSignOut}>
-          Sign out
-        </button>
-      )}
       <aside className="brand-panel welcome-left">
         <div className="w-content">
           <div className="w-logo">
@@ -58,7 +53,14 @@ export default function Welcome({ user, onSignOut }) {
               </p>
               <p className="w-account">
                 Signed up as <strong>{user.email}</strong>
-
+                {onSignOut && (
+                  <>
+                    {" · "}
+                    <button type="button" className="w-signout" onClick={onSignOut}>
+                      Not you? Sign out
+                    </button>
+                  </>
+                )}
               </p>
             </div>
 
