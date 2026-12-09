@@ -1,12 +1,12 @@
 // Browser-side helpers for the Google / GitHub sign-up functions in /api/auth.
 
 const MESSAGES = {
-  not_configured: (p) => `${p} sign-up isn't set up yet. Add the OAuth keys in Vercel and redeploy.`,
-  access_denied: (p) => `${p} sign-up was cancelled. Try again whenever you're ready.`,
+  not_configured: (p) => `${p} sign-in isn't set up yet. Add the OAuth keys in Vercel and redeploy.`,
+  access_denied: (p) => `${p} sign-in was cancelled. Try again whenever you're ready.`,
   email_unverified: (p) => `Your ${p} email isn't verified. Verify it with ${p} and try again.`,
   no_email: (p) => `We couldn't get an email address from ${p}. Make sure your account has one.`,
   state_mismatch: () => "That sign-up link expired. Please try again.",
-  failed: (p) => `Something went wrong signing up with ${p}. Please try again.`,
+  failed: (p) => `Something went wrong signing in with ${p}. Please try again.`,
 };
 const LABELS = { google: "Google", github: "GitHub" };
 

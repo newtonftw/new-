@@ -109,6 +109,24 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const FIELD_ORDER = ["name", "email", "password", "confirm", "terms"];
 
+function validateSignin(form) {
+  const errors = {};
+  if (!form.email.trim()) errors.email = "Please enter your email.";
+  else if (!EMAIL_RE.test(form.email.trim())) errors.email = "Please enter a valid email address.";
+  if (!form.password) errors.password = "Please enter your password.";
+  return errors;
+}
+
+// Turns "indrajeet.kumar@x.com" into "Indrajeet Kumar" for the Welcome screen.
+function nameFromEmail(email) {
+  return email
+    .split("@")[0]
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
 function validate(form, agreed) {
   const errors = {};
   if (!form.name.trim()) errors.name = "Please enter your full name.";
@@ -184,14 +202,16 @@ function PasswordField({ id, label, placeholder, value, onChange, autoComplete, 
   );
 }
 
-function SignupForm({ onSubmit, authError }) {
+function SignupForm({ mode, onSubmit, authError }) {
+  const signin = mode === "signin";
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
   const [agreed, setAgreed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [redirecting, setRedirecting] = useState(null);
 
   // Errors only appear after the first submit attempt, then update live as the user fixes them.
-  const errors = submitted ? validate(form, agreed) : {};
+  const check = () => (signin ? validateSignin(form) : validate(form, agreed));
+  const errors = submitted ? check() : {};
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -203,22 +223,23 @@ function SignupForm({ onSubmit, authError }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
-    const found = validate(form, agreed);
+    const found = check();
     const first = FIELD_ORDER.find((key) => found[key]);
     if (first) {
       document.getElementById(first)?.focus();
       return;
     }
-    // TODO: call your sign-up API here. The password is intentionally not passed on.
-    onSubmit({ name: form.name.trim(), email: form.email.trim() });
+    // TODO: call your sign-up / sign-in API here. The password is intentionally not passed on.
+    const email = form.email.trim();
+    onSubmit({ name: signin ? nameFromEmail(email) || email : form.name.trim(), email });
   };
 
   return (
     <main className="signup">
       <div className="signup__top">
         <header className="signup__header">
-          <h1>Create your accout</h1>
-          <p>start automating for free - no code required</p>
+          <h1>{signin ? "Welcome back" : "Create your accout"}</h1>
+          <p>{signin ? "sign in to pick up where you left off" : "start automating for free - no code required"}</p>
         </header>
 
         {authError && (
@@ -235,7 +256,7 @@ function SignupForm({ onSubmit, authError }) {
             disabled={Boolean(redirecting)}
           >
             <img src={asset("google.svg")} alt="" width="20" height="20" />
-            <span>{redirecting === "google" ? "Redirecting…" : "Sign up with Google"}</span>
+            <span>{redirecting === "google" ? "Redirecting…" : `Sign ${signin ? "in" : "up"} with Google`}</span>
           </button>
           <button
             type="button"
@@ -244,7 +265,7 @@ function SignupForm({ onSubmit, authError }) {
             disabled={Boolean(redirecting)}
           >
             <img src={asset("github.png")} alt="" width="20" height="20" />
-            <span>{redirecting === "github" ? "Redirecting…" : "Sign up with GitHub"}</span>
+            <span>{redirecting === "github" ? "Redirecting…" : `Sign ${signin ? "in" : "up"} with GitHub`}</span>
           </button>
         </div>
       </div>
@@ -257,18 +278,20 @@ function SignupForm({ onSubmit, authError }) {
 
       <form className="form" onSubmit={handleSubmit} noValidate>
         <div className="form__fields">
-          <TextField
-            id="name"
-            label="Full name"
-            placeholder="Alex Johnson"
-            value={form.name}
-            onChange={update("name")}
-            autoComplete="name"
-            error={errors.name}
-          />
+          {!signin && (
+            <TextField
+              id="name"
+              label="Full name"
+              placeholder="Alex Johnson"
+              value={form.name}
+              onChange={update("name")}
+              autoComplete="name"
+              error={errors.name}
+            />
+          )}
           <TextField
             id="email"
-            label="Work email"
+            label={signin ? "Email" : "Work email"}
             type="email"
             placeholder="your@company.com"
             value={form.email}
@@ -279,23 +302,26 @@ function SignupForm({ onSubmit, authError }) {
           <PasswordField
             id="password"
             label="Password"
-            placeholder="Min. 8 characters"
+            placeholder={signin ? "Your password" : "Min. 8 characters"}
             value={form.password}
             onChange={update("password")}
-            autoComplete="new-password"
+            autoComplete={signin ? "current-password" : "new-password"}
             error={errors.password}
           />
-          <PasswordField
-            id="confirm"
-            label="Confirm password"
-            placeholder="••••••••••••••"
-            value={form.confirm}
-            onChange={update("confirm")}
-            autoComplete="new-password"
-            error={errors.confirm}
-          />
+          {!signin && (
+            <PasswordField
+              id="confirm"
+              label="Confirm password"
+              placeholder="••••••••••••••"
+              value={form.confirm}
+              onChange={update("confirm")}
+              autoComplete="new-password"
+              error={errors.confirm}
+            />
+          )}
         </div>
 
+        {!signin && (
         <div className="terms-wrap">
           <label className={`terms${errors.terms ? " terms--error" : ""}`}>
             <input
@@ -318,25 +344,34 @@ function SignupForm({ onSubmit, authError }) {
             </p>
           )}
         </div>
+        )}
 
         <button type="submit" className="submit">
-          Create account
+          {signin ? "Sign in" : "Create account"}
         </button>
 
         <p className="signin">
-          Already have an account? <a href="#signin">Sign In</a>
+          {signin ? (
+            <>
+              New to Flex? <a href="#signup">Create an account</a>
+            </>
+          ) : (
+            <>
+              Already have an account? <a href="#signin">Sign In</a>
+            </>
+          )}
         </p>
       </form>
     </main>
   );
 }
 
-export default function Signup({ onSubmit, authError }) {
+export default function Signup({ mode = "signup", onSubmit, authError }) {
   return (
     <div className="page">
       <BrandPanel />
       <section className="signup-panel">
-        <SignupForm onSubmit={onSubmit} authError={authError} />
+        <SignupForm key={mode} mode={mode} onSubmit={onSubmit} authError={authError} />
       </section>
     </div>
   );
