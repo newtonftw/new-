@@ -1,6 +1,7 @@
 import { Fragment, useState } from "react";
 import FlexLogo from "./FlexLogo.jsx";
 import { asset } from "./assets.js";
+import { startOAuth } from "./auth.js";
 
 const FEATURES = [
   "Visual drag-and-drop workflow builder",
@@ -183,15 +184,21 @@ function PasswordField({ id, label, placeholder, value, onChange, autoComplete, 
   );
 }
 
-function SignupForm({ onSubmit }) {
+function SignupForm({ onSubmit, authError }) {
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
   const [agreed, setAgreed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [redirecting, setRedirecting] = useState(null);
 
   // Errors only appear after the first submit attempt, then update live as the user fixes them.
   const errors = submitted ? validate(form, agreed) : {};
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  const social = (provider) => () => {
+    setRedirecting(provider);
+    startOAuth(provider);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -214,14 +221,30 @@ function SignupForm({ onSubmit }) {
           <p>start automating for free - no code required</p>
         </header>
 
+        {authError && (
+          <p className="auth-error" role="alert">
+            {authError}
+          </p>
+        )}
+
         <div className="social">
-          <button type="button" className="social__btn social__btn--google">
+          <button
+            type="button"
+            className="social__btn social__btn--google"
+            onClick={social("google")}
+            disabled={Boolean(redirecting)}
+          >
             <img src={asset("google.svg")} alt="" width="20" height="20" />
-            <span>Sign up with Google</span>
+            <span>{redirecting === "google" ? "Redirecting…" : "Sign up with Google"}</span>
           </button>
-          <button type="button" className="social__btn social__btn--github">
+          <button
+            type="button"
+            className="social__btn social__btn--github"
+            onClick={social("github")}
+            disabled={Boolean(redirecting)}
+          >
             <img src={asset("github.png")} alt="" width="20" height="20" />
-            <span>Sign up with GitHub</span>
+            <span>{redirecting === "github" ? "Redirecting…" : "Sign up with GitHub"}</span>
           </button>
         </div>
       </div>
@@ -308,12 +331,12 @@ function SignupForm({ onSubmit }) {
   );
 }
 
-export default function Signup({ onSubmit }) {
+export default function Signup({ onSubmit, authError }) {
   return (
     <div className="page">
       <BrandPanel />
       <section className="signup-panel">
-        <SignupForm onSubmit={onSubmit} />
+        <SignupForm onSubmit={onSubmit} authError={authError} />
       </section>
     </div>
   );

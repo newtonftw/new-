@@ -37,3 +37,19 @@ npm run dev
 - `Continue` on the Welcome screen is a placeholder for step 2 of 6.
 - Some copy typos come straight from the Figma design (for example "accout", "platfrom",
   "CPT-4o"). Fix them in Figma and in `src/` together.
+
+## Google and GitHub sign-up
+
+The two social buttons run a standard OAuth 2.0 flow through Vercel functions in `api/`:
+
+- `GET /api/auth/google` and `/api/auth/github` start the flow
+- `GET /api/auth/callback/google` and `/github` finish it and set a signed, HttpOnly session cookie
+- `GET /api/auth/me` returns the signed-in user, `POST /api/auth/logout` signs out
+
+### Setup
+
+1. **Google**: Google Cloud Console > APIs & Services > Credentials > Create OAuth client ID (Web application). Authorized redirect URI: `https://new-ten-ebon-92.vercel.app/api/auth/callback/google`
+2. **GitHub**: Settings > Developer settings > OAuth Apps > New. Authorization callback URL: `https://new-ten-ebon-92.vercel.app/api/auth/callback/github`
+3. In Vercel > Settings > Environment Variables add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `SESSION_SECRET` (`openssl rand -base64 32`), then redeploy.
+
+Until these are set the buttons show a "not set up yet" message. Preview deployment URLs differ from the registered redirect URIs, so test on the production domain (or `vercel dev` with `APP_URL`). There is no user database: sign-up creates a 7 day session only.

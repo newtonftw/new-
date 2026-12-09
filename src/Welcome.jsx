@@ -32,7 +32,7 @@ const STATS = [
   { value: "$42.80", label: "AI Cost", color: "rgba(76, 217, 222, 0.93)" },
 ];
 
-export default function Welcome({ user }) {
+export default function Welcome({ user, onSignOut }) {
   const firstName = user.name.split(/\s+/)[0];
 
   return (
@@ -53,6 +53,14 @@ export default function Welcome({ user }) {
               </p>
               <p className="w-account">
                 Signed up as <strong>{user.email}</strong>
+                {onSignOut && (
+                  <>
+                    {" · "}
+                    <button type="button" className="w-signout" onClick={onSignOut}>
+                      Not you? Sign out
+                    </button>
+                  </>
+                )}
               </p>
             </div>
 

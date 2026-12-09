@@ -736,3 +736,19 @@ a {
     white-space: normal;
   }
 }
+
+.auth-error {
+  margin: -16px 24px 0;
+  padding: 10px 12px;
+  border: 1px solid #f5c2be;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.social__btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
