@@ -5,12 +5,14 @@ import {
   addCookies,
   cookie,
   errorRedirect,
+  getOrigin,
   getProvider,
   isConfigured,
   isSecure,
   newState,
   redirect,
   redirectUriFor,
+  requestOrigin,
 } from "../_lib/auth.js";
 
 export default function handler(req, res) {
@@ -21,6 +23,10 @@ export default function handler(req, res) {
     return;
   }
   const { key, provider } = found;
+
+  // The state cookie must live on the same host as the callback, so hop to the canonical domain first.
+  const canonical = getOrigin(req);
+  if (canonical !== requestOrigin(req)) return redirect(res, `${canonical}/api/auth/${key}`);
 
   if (!isConfigured(provider)) return errorRedirect(res, "not_configured", key);
 

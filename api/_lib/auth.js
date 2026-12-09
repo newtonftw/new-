@@ -85,6 +85,17 @@ export function isConfigured(provider) {
 
 export function getOrigin(req) {
   if (process.env.APP_URL) return process.env.APP_URL.replace(/\/+$/, "");
+  // Preview deployments get a new URL every push, which can never match the registered redirect URI,
+  // so always use the stable production domain that Vercel provides.
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL && process.env.VERCEL_ENV !== "development") {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
+  return `${proto}://${host}`;
+}
+
+export function requestOrigin(req) {
   const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
   return `${proto}://${host}`;
