@@ -64,6 +64,7 @@ a {
 /* ───────── Layout ───────── */
 
 .page {
+  position: relative;
   display: flex;
   min-height: 100%;
   background: var(--bg-page);
