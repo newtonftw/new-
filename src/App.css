@@ -25,7 +25,7 @@ html,
 body,
 #root {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
 }
 
 body {
@@ -65,14 +65,13 @@ a {
 
 .page {
   display: flex;
-  min-height: 100vh;
-  min-height: max(100vh, 1024px);
+  min-height: 100%;
   background: var(--bg-page);
 }
 
 .brand-panel {
-  flex: 0 0 720px;
-  width: 720px;
+  flex: 0 0 50%;
+  width: 50%;
   background: var(--bg-panel);
   border-right: 1px solid var(--border);
   box-shadow: 2px 0 0 0 var(--white);
@@ -83,7 +82,8 @@ a {
   width: 440px;
   min-height: 100%;
   height: 100%;
-  margin-left: 125px;
+  max-width: calc(100% - 48px);
+  margin: 0 auto;
   padding: 72px 0 52px;
   display: flex;
   flex-direction: column;
@@ -93,7 +93,10 @@ a {
 
 .signup-panel {
   flex: 1;
-  padding: 62px 0 40px 98px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px;
 }
 
 /* ───────── Brand panel ───────── */
@@ -674,6 +677,62 @@ a {
 
 @media (max-width: 600px) {
   .terms__text {
+    white-space: normal;
+  }
+}
+
+/* ───────── Fit to screen ─────────
+   On desktop the whole screen is drawn on a stage that is scaled to the window height (see Fit.jsx),
+   so it fits without scrolling. On narrow windows it flows normally and scrolls. */
+
+.fit {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.fit__stage {
+  transform-origin: 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.fit--flow {
+  min-height: 100%;
+}
+
+.fit--flow .page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Let the form panel shrink below its content width on small screens. */
+.signup-panel {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .social {
+    padding: 0;
+  }
+
+  .social__btn--google,
+  .social__btn--github {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .divider,
+  .form {
+    max-width: 100%;
+  }
+
+  .signup__header {
+    padding: 0;
+  }
+
+  .signup__header h1,
+  .signup__header p {
     white-space: normal;
   }
 }

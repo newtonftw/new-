@@ -3,15 +3,18 @@
 .welcome-left {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 170px;
-  padding: 120px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+  padding: 96px 24px 56px;
 }
 
 .w-content {
   display: flex;
   flex-direction: column;
   gap: 100px;
+  width: 440px;
+  max-width: 100%;
 }
 
 .w-logo {
@@ -109,7 +112,10 @@
 .w-steps {
   display: flex;
   align-items: center;
-  gap: 270px;
+  justify-content: space-between;
+  gap: 16px;
+  width: 440px;
+  max-width: 100%;
 }
 
 .w-steps p {
@@ -146,7 +152,6 @@
 .welcome-right {
   position: relative;
   flex: 1;
-  min-height: 1023px;
   overflow: hidden;
   background-color: var(--bg-page);
   /* Dot grid tile from the Figma pattern fill: 96px tile, dots at 24/50/76 scaled by 0.96. */
@@ -290,6 +295,7 @@
   }
 
   .brand-panel.welcome-left {
+    display: flex;
     flex: 1;
     width: auto;
     padding: 48px 24px;
