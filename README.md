@@ -69,3 +69,19 @@ In the **Tools** onboarding step (`#tools`), **HubSpot** runs a real OAuth 2.0 f
 2. Add the redirect URL: `https://new-ten-ebon-92.vercel.app/api/tools/hubspot/callback`
 3. Add `crm.objects.contacts.read` (and `oauth`) to the app's scopes, or set `HUBSPOT_SCOPES` in Vercel.
 4. Add `HUBSPOT_CLIENT_ID` and `HUBSPOT_CLIENT_SECRET` in Vercel → Settings → Environment Variables (alongside `SESSION_SECRET`), then redeploy.
+
+## Salesforce tool connection
+
+**Salesforce** on the **Tools** onboarding step (`#tools`) runs OAuth 2.0 Web Server Flow through `api/tools/salesforce/`:
+
+- `GET /api/tools/salesforce/connect` starts the Salesforce login/consent flow
+- `GET /api/tools/salesforce/callback` exchanges the code, fetches the user/org identity, sets a signed `flex_salesforce` HttpOnly cookie, and redirects to `/#tools`
+- `GET /api/tools/salesforce/status` returns `{ connected, account }`
+- `POST /api/tools/salesforce/disconnect` clears the Salesforce cookie
+
+### Salesforce setup (easiest way)
+
+1. In Salesforce Setup → **App Manager** → **New Connected App** (or **New External Client App**).
+2. Enable OAuth Settings and set the Callback URL to: `https://new-ten-ebon-92.vercel.app/api/tools/salesforce/callback`
+3. Select OAuth Scopes: `Manage user data via APIs (api)`, `Perform requests at any time (refresh_token, offline_access)`, and `Access unique user identifiers (openid)`.
+4. Copy **Consumer Key** (`SALESFORCE_CLIENT_ID`) and **Consumer Secret** (`SALESFORCE_CLIENT_SECRET`) into Vercel → Settings → Environment Variables (alongside `SESSION_SECRET`), then redeploy.
