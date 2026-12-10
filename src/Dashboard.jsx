@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./Dashboard.css";
+import Analytics, { ANALYTICS_TABS } from "./Analytics.jsx";
 import { asset } from "./assets.js";
 
 const dashIcon = (name) => asset(`dash/${name}`);
@@ -35,6 +36,7 @@ const NAV_SECTIONS = [
 
 const KPIS = [
   {
+    metricId: "workflows",
     label: "Total workflows",
     value: "24",
     range: "Nov 15 - Nov 21",
@@ -43,6 +45,7 @@ const KPIS = [
     icon: "stat-workflows.svg",
   },
   {
+    metricId: "runs",
     label: "Total Runs",
     value: "12.4K",
     range: "Nov 15 - Nov 21",
@@ -51,6 +54,7 @@ const KPIS = [
     icon: "stat-runs.svg",
   },
   {
+    metricId: "success-rate",
     label: "Success Rate",
     value: "98.7%",
     range: "Nov 15 - Nov 21",
@@ -59,6 +63,7 @@ const KPIS = [
     icon: "stat-success.svg",
   },
   {
+    metricId: "ai-cost",
     label: "AI Cost",
     value: "$42.80",
     range: "Nov 15 - Nov 21",
@@ -159,6 +164,7 @@ function initialsFor(name) {
 
 export default function Dashboard({ user, about }) {
   const [activeNav, setActiveNav] = useState("overview");
+  const [analyticsMetric, setAnalyticsMetric] = useState("ai-cost");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [search, setSearch] = useState("");
   const [activeDay, setActiveDay] = useState("Nov 15");
@@ -283,16 +289,33 @@ export default function Dashboard({ user, about }) {
 
       <div className="dash-main">
         <header className="dash-header">
-          <label className="dash-search">
-            <img src={dashIcon("search.svg")} alt="" width="16" height="16" />
-            <input
-              type="search"
-              placeholder="Search"
-              aria-label="Search executions"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </label>
+          <div className="dash-header__left">
+            {activeNav === "analytics" && (
+              <div className="dash-crumb">
+                <button
+                  type="button"
+                  className="dash-icon-btn"
+                  aria-label="Back to Overview"
+                  onClick={() => setActiveNav("overview")}
+                >
+                  <img src={dashIcon("arrow-back.svg")} alt="" width="18" height="18" />
+                </button>
+                <span className="dash-crumb__text">
+                  Analytics / {(ANALYTICS_TABS.find((t) => t.id === analyticsMetric) || ANALYTICS_TABS[3]).label}
+                </span>
+              </div>
+            )}
+            <label className="dash-search">
+              <img src={dashIcon("search.svg")} alt="" width="16" height="16" />
+              <input
+                type="search"
+                placeholder="Search"
+                aria-label={activeNav === "analytics" ? "Search analytics" : "Search executions"}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </label>
+          </div>
 
           <div className="dash-header__actions">
             <button type="button" className="dash-icon-btn" aria-label="Notifications">
@@ -311,10 +334,33 @@ export default function Dashboard({ user, about }) {
           </div>
         </header>
 
+        {activeNav === "analytics" ? (
+          <Analytics
+            metric={analyticsMetric}
+            onSelectMetric={setAnalyticsMetric}
+            search={search}
+          />
+        ) : (
         <main className="dash-content">
           <section className="dash-kpis" aria-label="Key metrics">
             {KPIS.map((kpi) => (
-              <article key={kpi.label} className="dash-kpi">
+              <article
+                key={kpi.label}
+                className="dash-kpi dash-kpi--clickable"
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  setAnalyticsMetric(kpi.metricId);
+                  setActiveNav("analytics");
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setAnalyticsMetric(kpi.metricId);
+                    setActiveNav("analytics");
+                  }
+                }}
+              >
                 <div className="dash-kpi__top">
                   <div className="dash-kpi__title">
                     <span className="dash-kpi__icon" style={{ background: kpi.color }}>
@@ -322,7 +368,12 @@ export default function Dashboard({ user, about }) {
                     </span>
                     <span>{kpi.label}</span>
                   </div>
-                  <button type="button" className="dash-kebab" aria-label={`${kpi.label} options`}>
+                  <button
+                    type="button"
+                    className="dash-kebab"
+                    aria-label={`${kpi.label} options`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <img src={dashIcon("kebab.svg")} alt="" width="16" height="16" />
                   </button>
                 </div>
@@ -500,6 +551,7 @@ export default function Dashboard({ user, about }) {
             </div>
           </section>
         </main>
+        )}
       </div>
     </div>
   );

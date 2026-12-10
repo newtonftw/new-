@@ -394,6 +394,16 @@
   border-radius: 8px;
 }
 
+.dash-kpi--clickable {
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.dash-kpi--clickable:hover {
+  border-color: #d0d0d0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
 .dash-kpi__top {
   display: flex;
   align-items: center;
