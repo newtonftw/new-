@@ -2,6 +2,7 @@
 import { addCookies, clearCookie, parseCookies, redirect, safeEqual } from "../../_lib/auth.js";
 import {
   SALESFORCE_STATE_COOKIE,
+  SALESFORCE_VERIFIER_COOKIE,
   createSalesforceCookie,
   exchangeSalesforceCode,
   fetchSalesforceAccount,
@@ -11,8 +12,13 @@ import {
 } from "../../_lib/salesforce.js";
 
 export default async function handler(req, res) {
-  const savedState = parseCookies(req)[SALESFORCE_STATE_COOKIE];
-  addCookies(res, [clearCookie(req, SALESFORCE_STATE_COOKIE)]);
+  const cookies = parseCookies(req);
+  const savedState = cookies[SALESFORCE_STATE_COOKIE];
+  const codeVerifier = cookies[SALESFORCE_VERIFIER_COOKIE];
+  addCookies(res, [
+    clearCookie(req, SALESFORCE_STATE_COOKIE),
+    clearCookie(req, SALESFORCE_VERIFIER_COOKIE),
+  ]);
 
   if (!isSalesforceConfigured()) return salesforceErrorRedirect(res, "not_configured");
   if (req.query.error) return salesforceErrorRedirect(res, "access_denied");
@@ -24,7 +30,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const tokenData = await exchangeSalesforceCode(code, salesforceRedirectUri(req));
+    const tokenData = await exchangeSalesforceCode(code, salesforceRedirectUri(req), codeVerifier);
     const account = await fetchSalesforceAccount(tokenData);
     addCookies(res, [createSalesforceCookie(req, account)]);
     redirect(res, "/#tools");
