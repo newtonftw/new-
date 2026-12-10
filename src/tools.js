@@ -1,17 +1,17 @@
-// Browser-side helpers for the HubSpot OAuth functions in /api/tools/hubspot.
+// Browser-side helpers for tool OAuth functions in /api/tools/*.
 
 const TOOL_MESSAGES = {
   not_configured: (t) =>
-    `${t} isn't set up yet. Add HUBSPOT_CLIENT_ID, HUBSPOT_CLIENT_SECRET and SESSION_SECRET in Vercel and redeploy.`,
+    `${t} isn't set up yet. Add the ${t} OAuth keys and SESSION_SECRET in Vercel and redeploy.`,
   access_denied: (t) => `${t} connection was cancelled. Try again whenever you're ready.`,
   state_mismatch: (t) => `That ${t} authorization link expired. Please try again.`,
   failed: (t) => `Something went wrong connecting ${t}. Please try again.`,
 };
-const TOOL_LABELS = { hubspot: "HubSpot" };
+const TOOL_LABELS = { hubspot: "HubSpot", salesforce: "Salesforce" };
 
-export async function getHubSpotStatus() {
+async function getToolStatus(tool) {
   try {
-    const r = await fetch("/api/tools/hubspot/status", { credentials: "same-origin" });
+    const r = await fetch(`/api/tools/${tool}/status`, { credentials: "same-origin" });
     if (!r.ok) return { connected: false, account: null };
     const data = await r.json();
     return { connected: Boolean(data.connected), account: data.account || null };
@@ -20,13 +20,9 @@ export async function getHubSpotStatus() {
   }
 }
 
-export function connectHubSpot() {
-  window.location.assign("/api/tools/hubspot/connect");
-}
-
-export async function disconnectHubSpot() {
+async function disconnectTool(tool) {
   try {
-    const r = await fetch("/api/tools/hubspot/disconnect", {
+    const r = await fetch(`/api/tools/${tool}/disconnect`, {
       method: "POST",
       credentials: "same-origin",
     });
@@ -35,6 +31,14 @@ export async function disconnectHubSpot() {
     return false;
   }
 }
+
+export const getHubSpotStatus = () => getToolStatus("hubspot");
+export const connectHubSpot = () => window.location.assign("/api/tools/hubspot/connect");
+export const disconnectHubSpot = () => disconnectTool("hubspot");
+
+export const getSalesforceStatus = () => getToolStatus("salesforce");
+export const connectSalesforce = () => window.location.assign("/api/tools/salesforce/connect");
+export const disconnectSalesforce = () => disconnectTool("salesforce");
 
 export function readToolError(search = window.location.search) {
   const params = new URLSearchParams(search);
