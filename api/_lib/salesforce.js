@@ -1,4 +1,5 @@
 // Shared helpers for the Salesforce OAuth 2.0 integration in /api/tools/salesforce/*.
+import crypto from "node:crypto";
 import {
   cookie,
   getOrigin,
@@ -11,6 +12,7 @@ import {
 
 export const SALESFORCE_COOKIE = "flex_salesforce";
 export const SALESFORCE_STATE_COOKIE = "flex_salesforce_state";
+export const SALESFORCE_VERIFIER_COOKIE = "flex_salesforce_verifier";
 const SALESFORCE_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 const DEFAULT_LOGIN_URL = "https://login.salesforce.com";
 const DEFAULT_SCOPES = "api refresh_token openid";
@@ -60,14 +62,22 @@ export function readSalesforceSession(req) {
   };
 }
 
-export async function exchangeSalesforceCode(code, redirectUri) {
-  const body = new URLSearchParams({
+export function newPkce() {
+  const verifier = crypto.randomBytes(32).toString("base64url");
+  const challenge = crypto.createHash("sha256").update(verifier).digest("base64url");
+  return { verifier, challenge };
+}
+
+export async function exchangeSalesforceCode(code, redirectUri, codeVerifier) {
+  const params = {
     grant_type: "authorization_code",
     client_id: process.env.SALESFORCE_CLIENT_ID,
     client_secret: process.env.SALESFORCE_CLIENT_SECRET,
     redirect_uri: redirectUri,
     code,
-  });
+  };
+  if (codeVerifier) params.code_verifier = codeVerifier;
+  const body = new URLSearchParams(params);
   const r = await fetch(`${salesforceLoginUrl()}/services/oauth2/token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },

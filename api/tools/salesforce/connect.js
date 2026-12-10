@@ -11,7 +11,9 @@ import {
 } from "../../_lib/auth.js";
 import {
   SALESFORCE_STATE_COOKIE,
+  SALESFORCE_VERIFIER_COOKIE,
   isSalesforceConfigured,
+  newPkce,
   salesforceErrorRedirect,
   salesforceLoginUrl,
   salesforceRedirectUri,
@@ -29,8 +31,11 @@ export default function handler(req, res) {
   }
 
   const state = newState();
+  const { verifier, challenge } = newPkce();
+  const secure = isSecure(req);
   addCookies(res, [
-    cookie(SALESFORCE_STATE_COOKIE, state, { maxAge: STATE_SECONDS, secure: isSecure(req) }),
+    cookie(SALESFORCE_STATE_COOKIE, state, { maxAge: STATE_SECONDS, secure }),
+    cookie(SALESFORCE_VERIFIER_COOKIE, verifier, { maxAge: STATE_SECONDS, secure }),
   ]);
 
   const params = new URLSearchParams({
@@ -39,6 +44,8 @@ export default function handler(req, res) {
     redirect_uri: salesforceRedirectUri(req),
     scope: salesforceScopes(),
     state,
+    code_challenge: challenge,
+    code_challenge_method: "S256",
   });
 
   redirect(res, `${salesforceLoginUrl()}/services/oauth2/authorize?${params}`);
