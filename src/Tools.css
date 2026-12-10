@@ -1,0 +1,217 @@
+/* "Connect your tools" screen. Shares the split layout from Welcome.css and tokens from App.css. */
+
+/* In Figma this column starts higher than on the other onboarding screens. */
+@media (min-width: 1101px) {
+  .welcome-left.tool-left {
+    gap: 24px;
+    padding-top: 54px;
+    padding-bottom: 48px;
+  }
+}
+
+.tool-content {
+  gap: 14px;
+}
+
+.tool-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 440px;
+  max-width: 100%;
+}
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+}
+
+.tool-row__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: var(--bg-card);
+  border-radius: 8px;
+}
+
+.tool-row__icon img {
+  display: block;
+  flex: none;
+  object-fit: cover;
+}
+
+.tool-row__text {
+  flex: 0 1 203px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+}
+
+.tool-row__name {
+  color: var(--text-strong);
+}
+
+.tool-row__kind {
+  color: var(--text-muted);
+}
+
+.tool-btn {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 0;
+  height: 32px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.15px;
+  color: var(--white);
+  background: var(--text-strong);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tool-btn:hover {
+  background: #111;
+}
+
+.tool-btn:focus-visible {
+  outline: 2px solid #328efb;
+  outline-offset: 2px;
+}
+
+/* "Connected" is not in the Figma file; it is a light version of the same button. */
+.tool-btn--on {
+  color: var(--text-strong);
+  background: var(--white);
+  box-shadow: none;
+}
+
+.tool-btn--on:hover {
+  background: #f4f4f4;
+}
+
+.tool-dot-done {
+  background: var(--text-faint);
+}
+
+/* Right-hand tips card */
+
+.tips {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 4.5px);
+  transform: translate(-50%, -50%);
+  width: 433px;
+  max-width: calc(100% - 48px);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.04));
+}
+
+.tips__title {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+  color: #000;
+}
+
+.tips__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 28px;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 2px 0;
+  font-weight: 500;
+}
+
+.tip__bullet {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  background: var(--bg-card);
+  border-radius: 6px;
+}
+
+.tip__bullet span {
+  width: 12px;
+  height: 12px;
+  background: #757575;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 4px #fff;
+}
+
+.tip > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tip__title {
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: -0.024px;
+  color: #000;
+}
+
+.tip__text {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 600px) {
+  .tool-row {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .tool-row__text {
+    flex-basis: auto;
+    flex: 1 1 0;
+  }
+
+  .tool-btn {
+    flex: 0 0 92px;
+  }
+}

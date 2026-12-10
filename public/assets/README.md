@@ -37,3 +37,10 @@ file (page "Onboarding Screens").
 | `icon-signal.svg` | `andrsrxn:signal-status-high-filled` (21:720) |
 | `opt-line-top.svg`, `opt-line-bottom.svg` | Dotted bracket connectors (19:579, 21:747) |
 | `opt-link-v.svg`, `opt-link-h.svg` | Dotted link pairs (21:705, 21:709) |
+
+## Tools screen (21:762)
+
+| File | Figma layer (node id) |
+| --- | --- |
+| `hubspot.png`, `salesforce.png`, `stripe.png` | Logo images (26:45, 26:103, 26:108), exported at 2x |
+| `slack.png`, `gmail.png`, `notion.png` | Reused from the Welcome screen (same logos) |

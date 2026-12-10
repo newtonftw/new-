@@ -3,10 +3,11 @@ import About from "./About.jsx";
 import Automation from "./Automation.jsx";
 import Fit from "./Fit.jsx";
 import Signup from "./Signup.jsx";
+import Tools from "./Tools.jsx";
 import Welcome from "./Welcome.jsx";
 import { clearAuthParams, getSession, readAuthError, signOut } from "./auth.js";
 
-const STEP_HASHES = { "#about": 2, "#automation": 3 };
+const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4 };
 const modeFromHash = () => (window.location.hash === "#signin" ? "signin" : "signup");
 const stepFromHash = () => STEP_HASHES[window.location.hash] || 1;
 
@@ -17,9 +18,10 @@ export default function App() {
   const [step, setStep] = useState(stepFromHash);
   const [about, setAbout] = useState(null);
   const [areas, setAreas] = useState([]);
+  const [tools, setTools] = useState([]);
   const [authError] = useState(() => readAuthError());
 
-  // "#signin" shows the sign-in page; when signed in, "#about" and "#automation" show steps 2 and 3 of onboarding.
+  // "#signin" shows the sign-in page; when signed in, "#about", "#automation" and "#tools" show steps 2 to 4 of onboarding.
   useEffect(() => {
     const onHash = () => {
       setMode(modeFromHash());
@@ -54,8 +56,14 @@ export default function App() {
   };
 
   const handleAutomationContinue = (picked) => {
-    // TODO: send the chosen areas to a backend and advance to step 4 of 6 (Tools, Figma 21:762) once it is built.
+    // TODO: send the chosen areas to a backend.
     setAreas(picked);
+    goTo(4, "#tools");
+  };
+
+  const handleToolsContinue = (connected) => {
+    // TODO: send the tools to a backend and advance to step 5 of 6 (Team invite, Figma 27:158) once it is built.
+    setTools(connected);
   };
 
   const handleSignOut = async () => {
@@ -63,6 +71,7 @@ export default function App() {
     setUser(null);
     setAbout(null);
     setAreas([]);
+    setTools([]);
     setStep(1);
     if (STEP_HASHES[window.location.hash]) {
       window.history.replaceState({}, "", window.location.pathname + window.location.search);
@@ -74,6 +83,8 @@ export default function App() {
   let screen;
   if (!user) {
     screen = <Signup mode={mode} onSubmit={setUser} authError={authError} />;
+  } else if (step === 4) {
+    screen = <Tools connected={tools} onContinue={handleToolsContinue} />;
   } else if (step === 3) {
     screen = <Automation selected={areas} onContinue={handleAutomationContinue} />;
   } else if (step === 2) {
