@@ -301,12 +301,12 @@ export default function Dashboard({ user, about }) {
             <button type="button" className="dash-date-btn">
               <img src={dashIcon("calendar.svg")} alt="" width="12" height="12" />
               <span>Oct 24 - Nov 24, 2026</span>
-              <img src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
+              <img className="dash-chev" src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
             </button>
             <button type="button" className="dash-create-btn">
               <img src={dashIcon("plus-white.svg")} alt="" width="12" height="12" />
               <span>Create workflow</span>
-              <img src={dashIcon("chevron-white.svg")} alt="" width="14" height="14" />
+              <img className="dash-chev" src={dashIcon("chevron-white.svg")} alt="" width="14" height="14" />
             </button>
           </div>
         </header>
@@ -362,7 +362,7 @@ export default function Dashboard({ user, about }) {
                     onClick={() => setModelPeriod((p) => (p === "This Week" ? "This Month" : "This Week"))}
                   >
                     <span>{modelPeriod}</span>
-                    <img src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
+                    <img className="dash-chev" src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
                   </button>
                 </div>
 
@@ -394,7 +394,7 @@ export default function Dashboard({ user, about }) {
                     onClick={() => setTokenPeriod((p) => (p === "Daily" ? "Weekly" : "Daily"))}
                   >
                     <span>{tokenPeriod}</span>
-                    <img src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
+                    <img className="dash-chev" src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
                   </button>
                 </div>
 
@@ -449,7 +449,7 @@ export default function Dashboard({ user, about }) {
               <h2>Recent Executions</h2>
               <button type="button" className="dash-pill-select dash-pill-select--dark">
                 <span>View All Executions</span>
-                <img src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
+                <img className="dash-chev" src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
               </button>
             </div>
 

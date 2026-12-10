@@ -98,6 +98,12 @@
 
 .dash-brand__chev {
   opacity: 0.75;
+  transform: rotate(-90deg);
+}
+
+.dash-chev {
+  flex: none;
+  transform: rotate(-90deg);
 }
 
 .dash-collapse {
