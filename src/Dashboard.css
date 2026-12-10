@@ -168,6 +168,14 @@
   color: var(--text-strong);
 }
 
+.dash-nav__item--active img {
+  filter: brightness(0);
+}
+
+.dash-nav__item:not(.dash-nav__item--active) img[src*="nav-overview"] {
+  filter: brightness(0) invert(0.63);
+}
+
 .dash-sidebar--collapsed .dash-nav {
   align-items: center;
   gap: 24px;
