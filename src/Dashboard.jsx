@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./Dashboard.css";
 import Analytics, { ANALYTICS_TABS } from "./Analytics.jsx";
+import Workflows from "./Workflows.jsx";
 import { asset } from "./assets.js";
 
 const dashIcon = (name) => asset(`dash/${name}`);
@@ -340,6 +341,8 @@ export default function Dashboard({ user, about }) {
             onSelectMetric={setAnalyticsMetric}
             search={search}
           />
+        ) : activeNav === "workflows" ? (
+          <Workflows globalSearch={search} />
         ) : (
         <main className="dash-content">
           <section className="dash-kpis" aria-label="Key metrics">
