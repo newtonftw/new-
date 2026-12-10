@@ -6,7 +6,7 @@ import Signup from "./Signup.jsx";
 import Tools from "./Tools.jsx";
 import Welcome from "./Welcome.jsx";
 import { clearAuthParams, getSession, readAuthError, signOut } from "./auth.js";
-import { clearToolParams, getHubSpotStatus, readToolError } from "./tools.js";
+import { clearToolParams, getSalesforceStatus, readToolError } from "./tools.js";
 
 const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4 };
 const modeFromHash = () => (window.location.hash === "#signin" ? "signin" : "signup");
@@ -20,7 +20,7 @@ export default function App() {
   const [about, setAbout] = useState(null);
   const [areas, setAreas] = useState([]);
   const [tools, setTools] = useState([]);
-  const [hubspot, setHubspot] = useState({ connected: false, account: null });
+  const [salesforce, setSalesforce] = useState({ connected: false, account: null });
   const [authError] = useState(() => readAuthError());
   const [toolError] = useState(() => readToolError());
 
@@ -38,10 +38,10 @@ export default function App() {
     clearAuthParams();
     clearToolParams();
     let alive = true;
-    Promise.all([getSession(), getHubSpotStatus()]).then(([u, hs]) => {
+    Promise.all([getSession(), getSalesforceStatus()]).then(([u, sf]) => {
       if (!alive) return;
       setUser(u);
-      setHubspot(hs);
+      setSalesforce(sf);
       setChecking(false);
     });
     return () => {
@@ -92,9 +92,9 @@ export default function App() {
     screen = (
       <Tools
         connected={tools}
-        hubspot={hubspot}
+        salesforce={salesforce}
         toolError={toolError}
-        onHubspotChange={setHubspot}
+        onSalesforceChange={setSalesforce}
         onContinue={handleToolsContinue}
       />
     );

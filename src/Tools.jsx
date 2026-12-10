@@ -3,7 +3,7 @@ import "./Welcome.css";
 import "./Tools.css";
 import FlexLogo from "./FlexLogo.jsx";
 import { asset } from "./assets.js";
-import { connectHubSpot, disconnectHubSpot } from "./tools.js";
+import { connectSalesforce, disconnectSalesforce } from "./tools.js";
 
 // Wording is copied from the Figma frame "Onboarding - Tools screen" (21:762).
 // `wide` logos get a fixed 54px icon box, the others size the box to the logo.
@@ -31,23 +31,23 @@ const TIPS = [
   },
 ];
 
-export default function Tools({ connected, hubspot, toolError, onHubspotChange, onContinue }) {
+export default function Tools({ connected, salesforce, toolError, onSalesforceChange, onContinue }) {
   const [on, setOn] = useState(() => new Set(connected));
   const [busy, setBusy] = useState(null);
 
-  const hubspotConnected = Boolean(hubspot?.connected);
+  const salesforceConnected = Boolean(salesforce?.connected);
 
   const handleToolClick = async (id) => {
-    if (id === "hubspot") {
-      if (hubspotConnected) {
-        setBusy("hubspot");
-        const ok = await disconnectHubSpot();
+    if (id === "salesforce") {
+      if (salesforceConnected) {
+        setBusy("salesforce");
+        const ok = await disconnectSalesforce();
         setBusy(null);
-        if (ok) onHubspotChange?.({ connected: false, account: null });
+        if (ok) onSalesforceChange?.({ connected: false, account: null });
         return;
       }
-      setBusy("hubspot");
-      connectHubSpot();
+      setBusy("salesforce");
+      connectSalesforce();
       return;
     }
 
@@ -62,11 +62,11 @@ export default function Tools({ connected, hubspot, toolError, onHubspotChange, 
 
   const selectedTools = () => {
     const next = new Set(on);
-    if (hubspotConnected) next.add("hubspot");
-    else next.delete("hubspot");
+    if (salesforceConnected) next.add("salesforce");
+    else next.delete("salesforce");
     return [...next];
   };
-  const anyConnected = hubspotConnected || on.size > 0;
+  const anyConnected = salesforceConnected || on.size > 0;
 
   return (
     <div className="page">
@@ -90,8 +90,21 @@ export default function Tools({ connected, hubspot, toolError, onHubspotChange, 
               )}
               {TOOLS.map((t) => {
                 const isHubSpot = t.id === "hubspot";
-                const isOn = !isHubSpot && on.has(t.id);
-                const label = isHubSpot ? "Not available" : isOn ? "Connected" : "Connect";
+                const isOn = isHubSpot ? false : t.id === "salesforce" ? salesforceConnected : on.has(t.id);
+                const isBusy = busy === t.id;
+                const subtitle =
+                  t.id === "salesforce" && salesforceConnected && (salesforce.account?.username || salesforce.account?.email)
+                    ? `${t.kind} · ${salesforce.account.username || salesforce.account.email}`
+                    : t.kind;
+                const label = isHubSpot
+                  ? "Not available"
+                  : isBusy
+                    ? isOn
+                      ? "Disconnecting…"
+                      : "Connecting…"
+                    : isOn
+                      ? "Connected"
+                      : "Connect";
                 return (
                   <div key={t.id} className="tool-row">
                     <div className="tool-row__icon" style={t.box ? { width: t.box, justifyContent: "center" } : undefined}>
@@ -105,14 +118,14 @@ export default function Tools({ connected, hubspot, toolError, onHubspotChange, 
                     </div>
                     <div className="tool-row__text">
                       <span className="tool-row__name">{t.name}</span>
-                      <span className="tool-row__kind">{t.kind}</span>
+                      <span className="tool-row__kind">{subtitle}</span>
                     </div>
                     <button
                       type="button"
                       className={`tool-btn${isHubSpot ? " tool-btn--unavailable" : isOn ? " tool-btn--on" : ""}`}
                       aria-pressed={isHubSpot ? undefined : isOn}
                       aria-label={isHubSpot ? `${t.name} not available` : `${isOn ? "Disconnect" : "Connect"} ${t.name}`}
-                      disabled={isHubSpot}
+                      disabled={isHubSpot || isBusy}
                       onClick={isHubSpot ? undefined : () => handleToolClick(t.id)}
                     >
                       {label}
