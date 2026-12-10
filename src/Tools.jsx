@@ -89,19 +89,9 @@ export default function Tools({ connected, hubspot, toolError, onHubspotChange, 
                 </p>
               )}
               {TOOLS.map((t) => {
-                const isOn = t.id === "hubspot" ? hubspotConnected : on.has(t.id);
-                const isBusy = busy === t.id;
-                const subtitle =
-                  t.id === "hubspot" && hubspotConnected && (hubspot.account?.hubDomain || hubspot.account?.user)
-                    ? `${t.kind} · ${hubspot.account.hubDomain || hubspot.account.user}`
-                    : t.kind;
-                const label = isBusy
-                  ? isOn
-                    ? "Disconnecting…"
-                    : "Connecting…"
-                  : isOn
-                    ? "Connected"
-                    : "Connect";
+                const isHubSpot = t.id === "hubspot";
+                const isOn = !isHubSpot && on.has(t.id);
+                const label = isHubSpot ? "Not available" : isOn ? "Connected" : "Connect";
                 return (
                   <div key={t.id} className="tool-row">
                     <div className="tool-row__icon" style={t.box ? { width: t.box, justifyContent: "center" } : undefined}>
@@ -115,15 +105,15 @@ export default function Tools({ connected, hubspot, toolError, onHubspotChange, 
                     </div>
                     <div className="tool-row__text">
                       <span className="tool-row__name">{t.name}</span>
-                      <span className="tool-row__kind">{subtitle}</span>
+                      <span className="tool-row__kind">{t.kind}</span>
                     </div>
                     <button
                       type="button"
-                      className={`tool-btn${isOn ? " tool-btn--on" : ""}`}
-                      aria-pressed={isOn}
-                      aria-label={`${isOn ? "Disconnect" : "Connect"} ${t.name}`}
-                      disabled={isBusy}
-                      onClick={() => handleToolClick(t.id)}
+                      className={`tool-btn${isHubSpot ? " tool-btn--unavailable" : isOn ? " tool-btn--on" : ""}`}
+                      aria-pressed={isHubSpot ? undefined : isOn}
+                      aria-label={isHubSpot ? `${t.name} not available` : `${isOn ? "Disconnect" : "Connect"} ${t.name}`}
+                      disabled={isHubSpot}
+                      onClick={isHubSpot ? undefined : () => handleToolClick(t.id)}
                     >
                       {label}
                     </button>

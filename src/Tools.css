@@ -104,6 +104,17 @@
   cursor: progress;
 }
 
+.tool-btn--unavailable,
+.tool-btn--unavailable:hover,
+.tool-btn--unavailable:disabled {
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border-color: var(--border-card);
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
 .tool-error {
   margin: 0;
   padding: 10px 12px;
