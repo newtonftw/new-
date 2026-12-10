@@ -3,12 +3,14 @@ import About from "./About.jsx";
 import Automation from "./Automation.jsx";
 import Fit from "./Fit.jsx";
 import Signup from "./Signup.jsx";
+import TeamInvite from "./TeamInvite.jsx";
 import Tools from "./Tools.jsx";
 import Welcome from "./Welcome.jsx";
 import { clearAuthParams, getSession, readAuthError, signOut } from "./auth.js";
+import { getTeamInvites } from "./team.js";
 import { clearToolParams, getSalesforceStatus, readToolError } from "./tools.js";
 
-const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4 };
+const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4, "#invite": 5 };
 const modeFromHash = () => (window.location.hash === "#signin" ? "signin" : "signup");
 const stepFromHash = () => STEP_HASHES[window.location.hash] || 1;
 
@@ -20,6 +22,7 @@ export default function App() {
   const [about, setAbout] = useState(null);
   const [areas, setAreas] = useState([]);
   const [tools, setTools] = useState([]);
+  const [invites, setInvites] = useState([]);
   const [salesforce, setSalesforce] = useState({ connected: false, account: null });
   const [authError] = useState(() => readAuthError());
   const [toolError] = useState(() => readToolError());
@@ -38,10 +41,11 @@ export default function App() {
     clearAuthParams();
     clearToolParams();
     let alive = true;
-    Promise.all([getSession(), getSalesforceStatus()]).then(([u, sf]) => {
+    Promise.all([getSession(), getSalesforceStatus(), getTeamInvites()]).then(([u, sf, inv]) => {
       if (!alive) return;
       setUser(u);
       setSalesforce(sf);
+      setInvites(inv);
       setChecking(false);
     });
     return () => {
@@ -67,8 +71,14 @@ export default function App() {
   };
 
   const handleToolsContinue = (connected) => {
-    // TODO: send the tools to a backend and advance to step 5 of 6 (Team invite, Figma 27:158) once it is built.
+    // TODO: send the tools to a backend.
     setTools(connected);
+    goTo(5, "#invite");
+  };
+
+  const handleInviteContinue = (savedInvites) => {
+    // TODO: advance to step 6 of 6 (Launch screen, Figma 28:429) once it is built.
+    setInvites(savedInvites);
   };
 
   const handleSignOut = async () => {
@@ -77,6 +87,7 @@ export default function App() {
     setAbout(null);
     setAreas([]);
     setTools([]);
+    setInvites([]);
     setStep(1);
     if (STEP_HASHES[window.location.hash]) {
       window.history.replaceState({}, "", window.location.pathname + window.location.search);
@@ -88,6 +99,8 @@ export default function App() {
   let screen;
   if (!user) {
     screen = <Signup mode={mode} onSubmit={setUser} authError={authError} />;
+  } else if (step === 5) {
+    screen = <TeamInvite initialInvites={invites} onContinue={handleInviteContinue} />;
   } else if (step === 4) {
     screen = (
       <Tools

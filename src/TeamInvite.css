@@ -1,0 +1,213 @@
+/* "Invite your team" screen (Step 5 of 6). Shares split layout from Welcome.css & .tips from Tools.css. */
+
+@media (min-width: 1101px) {
+  .welcome-left.invite-left {
+    gap: 40px;
+    padding-top: 74px;
+    padding-bottom: 56px;
+  }
+}
+
+.invite-content {
+  gap: 91px;
+}
+
+.invite-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.invite-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 440px;
+  max-width: 100%;
+}
+
+.invite-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.invite-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.invite-input {
+  flex: 1 0 0;
+  min-width: 0;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 0 20px;
+  background: var(--white);
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.invite-input:focus-within {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(40, 40, 40, 0.08);
+}
+
+.invite-mail {
+  flex: none;
+}
+
+.invite-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--text-strong);
+}
+
+.invite-input input::placeholder {
+  color: var(--text-faint);
+}
+
+.invite-role {
+  flex: none;
+  width: 95px;
+  height: 37px;
+  padding: 0 10px;
+  background: var(--white);
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--text-muted);
+  text-align: center;
+  cursor: pointer;
+}
+
+.invite-role:focus-visible {
+  outline: 2px solid #328efb;
+  outline-offset: 1px;
+}
+
+.invite-add {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.invite-add:hover {
+  color: var(--text-strong);
+}
+
+.invite-share {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-card);
+  border-radius: 8px;
+}
+
+.invite-share__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: var(--white);
+  border-radius: 8px;
+}
+
+.invite-share__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.invite-share__title {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+  color: var(--text-strong);
+}
+
+.invite-share__sub {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+  color: var(--text-muted);
+}
+
+.invite-copy {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.021px;
+  color: #328efb;
+  cursor: pointer;
+}
+
+.invite-copy:hover {
+  text-decoration: underline;
+}
+
+.invite-submit-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.invite-sent {
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1100px) {
+  .invite-content {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .invite-row {
+    gap: 8px;
+  }
+
+  .invite-role {
+    width: 84px;
+  }
+}
