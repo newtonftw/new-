@@ -85,3 +85,11 @@ In the **Tools** onboarding step (`#tools`), **HubSpot** runs a real OAuth 2.0 f
 2. Enable OAuth Settings and set the Callback URL to: `https://new-ten-ebon-92.vercel.app/api/tools/salesforce/callback`
 3. Select OAuth Scopes: `Manage user data via APIs (api)`, `Perform requests at any time (refresh_token, offline_access)`, and `Access unique user identifiers (openid)`.
 4. Copy **Consumer Key** (`SALESFORCE_CLIENT_ID`) and **Consumer Secret** (`SALESFORCE_CLIENT_SECRET`) into Vercel → Settings → Environment Variables (alongside `SESSION_SECRET`), then redeploy.
+
+## Team invites (Step 5 of 6)
+
+The **Invite your team** screen (`#invite`) is backed by `api/team/`:
+
+- `POST /api/team/invite` validates teammate emails/roles, sends invite emails when `RESEND_API_KEY` is configured, and stores pending invites in a signed `flex_team_invites` HttpOnly cookie
+- `GET /api/team/invite-link` generates a signed workspace invite URL for **Copy invite link**
+- `GET /api/team/invites` returns pending invites from the signed cookie
