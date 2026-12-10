@@ -159,6 +159,7 @@ function initialsFor(name) {
 
 export default function Dashboard({ user, about }) {
   const [activeNav, setActiveNav] = useState("overview");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [search, setSearch] = useState("");
   const [activeDay, setActiveDay] = useState("Nov 15");
   const [modelPeriod, setModelPeriod] = useState("This Week");
@@ -180,22 +181,57 @@ export default function Dashboard({ user, about }) {
 
   return (
     <div className="dash">
-      <aside className="dash-sidebar" aria-label="Primary navigation">
+      <aside
+        className={`dash-sidebar${sidebarCollapsed ? " dash-sidebar--collapsed" : ""}`}
+        aria-label="Primary navigation"
+      >
         <div className="dash-sidebar__top">
-          <div className="dash-brand">
-            <button type="button" className="dash-brand__switch" aria-label="Switch workspace">
-              <img className="dash-brand__logo" src={asset("logo.png")} alt="Flex" width="103" height="36" />
-              <img className="dash-brand__chev" src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
-            </button>
-            <button type="button" className="dash-collapse" aria-label="Toggle sidebar">
-              <img src={dashIcon("panel-left.svg")} alt="" width="24" height="24" />
-            </button>
-          </div>
+          {sidebarCollapsed ? (
+            <div className="dash-brand dash-brand--collapsed">
+              <button
+                type="button"
+                className="dash-brand__mark-btn"
+                onClick={() => setSidebarCollapsed(false)}
+                aria-label="Expand sidebar"
+                aria-expanded="false"
+                title="Expand sidebar"
+              >
+                <img
+                  className="dash-brand__mark-img"
+                  src={asset("logo.png")}
+                  alt="Flex"
+                  width="123"
+                  height="43"
+                />
+              </button>
+              <span className="dash-sidebar__divider" aria-hidden="true" />
+            </div>
+          ) : (
+            <div className="dash-brand">
+              <button type="button" className="dash-brand__switch" aria-label="Switch workspace">
+                <img className="dash-brand__logo" src={asset("logo.png")} alt="Flex" width="103" height="36" />
+                <img className="dash-brand__chev" src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
+              </button>
+              <button
+                type="button"
+                className="dash-collapse"
+                onClick={() => setSidebarCollapsed(true)}
+                aria-label="Collapse sidebar"
+                aria-expanded="true"
+                title="Collapse sidebar"
+              >
+                <img src={dashIcon("panel-left.svg")} alt="" width="24" height="24" />
+              </button>
+            </div>
+          )}
 
           <nav className="dash-nav">
-            {NAV_SECTIONS.map((section) => (
+            {NAV_SECTIONS.map((section, sectionIdx) => (
               <div key={section.title} className="dash-nav__group">
-                <p className="dash-nav__heading">{section.title}</p>
+                {sidebarCollapsed && sectionIdx > 0 && (
+                  <span className="dash-sidebar__divider" aria-hidden="true" />
+                )}
+                {!sidebarCollapsed && <p className="dash-nav__heading">{section.title}</p>}
                 <ul className="dash-nav__list">
                   {section.items.map((item) => {
                     const active = activeNav === item.id;
@@ -205,10 +241,12 @@ export default function Dashboard({ user, about }) {
                           type="button"
                           className={`dash-nav__item${active ? " dash-nav__item--active" : ""}`}
                           aria-current={active ? "page" : undefined}
+                          aria-label={sidebarCollapsed ? item.label : undefined}
+                          title={sidebarCollapsed ? item.label : undefined}
                           onClick={() => setActiveNav(item.id)}
                         >
                           <img src={dashIcon(item.icon)} alt="" width="20" height="20" />
-                          <span>{item.label}</span>
+                          {!sidebarCollapsed && <span>{item.label}</span>}
                         </button>
                       </li>
                     );
@@ -219,16 +257,28 @@ export default function Dashboard({ user, about }) {
           </nav>
         </div>
 
-        <button type="button" className="dash-workspace">
-          <span className="dash-workspace__badge" aria-hidden="true">
-            {initialsFor(company)}
-          </span>
-          <span className="dash-workspace__meta">
-            <span className="dash-workspace__name">{company}</span>
-            <span className="dash-workspace__email">{email}</span>
-          </span>
-          <img className="dash-workspace__chev" src={dashIcon("chevron-down.svg")} alt="" width="16" height="16" />
-        </button>
+        <div className="dash-sidebar__bottom">
+          {sidebarCollapsed && <span className="dash-sidebar__divider" aria-hidden="true" />}
+          <button
+            type="button"
+            className="dash-workspace"
+            title={sidebarCollapsed ? `${company} (${email})` : undefined}
+            aria-label={sidebarCollapsed ? `${company} workspace` : undefined}
+          >
+            <span className="dash-workspace__badge" aria-hidden="true">
+              {initialsFor(company)}
+            </span>
+            {!sidebarCollapsed && (
+              <>
+                <span className="dash-workspace__meta">
+                  <span className="dash-workspace__name">{company}</span>
+                  <span className="dash-workspace__email">{email}</span>
+                </span>
+                <img className="dash-workspace__chev" src={dashIcon("chevron-down.svg")} alt="" width="16" height="16" />
+              </>
+            )}
+          </button>
+        </div>
       </aside>
 
       <div className="dash-main">
