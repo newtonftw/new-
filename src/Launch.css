@@ -1,0 +1,197 @@
+/* "You're all set!" Launch screen (Step 6 of 6). Shares split layout & tiles from Welcome.css. */
+
+@media (min-width: 1101px) {
+  .welcome-left.launch-left {
+    gap: 40px;
+    padding-top: 114px;
+    padding-bottom: 56px;
+  }
+}
+
+.launch-content {
+  gap: 30px;
+}
+
+.launch-main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.launch-sub {
+  max-width: 343px;
+}
+
+.launch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 440px;
+  max-width: 100%;
+}
+
+.launch-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-card);
+  border-radius: 8px;
+}
+
+.launch-summary__title {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+  color: var(--text-strong);
+}
+
+.launch-org {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.launch-badge {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 40px;
+  background: var(--white);
+  border: 1px solid rgba(50, 142, 251, 0.4);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+  color: #328efb;
+}
+
+.launch-org__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+}
+
+.launch-org__name {
+  color: var(--text-strong);
+}
+
+.launch-org__role {
+  color: var(--text-muted);
+}
+
+.launch-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.launch-item img {
+  flex: none;
+  margin-top: 1px;
+}
+
+.launch-item p {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+  color: #6a6a6a;
+}
+
+.launch-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.launch-note {
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+/* Right-hand artwork */
+
+.launch-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 373px;
+  height: 448px;
+  transform: translate(-50%, -50%);
+}
+
+.launch-connectors {
+  position: absolute;
+  left: 63px;
+  width: 247px;
+  height: 71px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.launch-connectors--top {
+  top: 74px;
+}
+
+.launch-connectors--bottom {
+  left: 62px;
+  top: 273px;
+  transform: scaleY(-1);
+}
+
+.w-agent.launch-agent {
+  left: 115px;
+  top: 144px;
+}
+
+.launch-ready {
+  position: absolute;
+  left: 92px;
+  top: 368px;
+  width: 184px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.04));
+}
+
+.launch-ready__icon {
+  flex: none;
+  display: block;
+}
+
+.launch-ready__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.launch-ready__title {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: -0.018px;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.launch-ready__sub {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: -0.018px;
+  color: var(--text-muted);
+}

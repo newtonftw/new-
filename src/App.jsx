@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import About from "./About.jsx";
 import Automation from "./Automation.jsx";
 import Fit from "./Fit.jsx";
+import Launch from "./Launch.jsx";
 import Signup from "./Signup.jsx";
 import TeamInvite from "./TeamInvite.jsx";
 import Tools from "./Tools.jsx";
@@ -10,7 +11,7 @@ import { clearAuthParams, getSession, readAuthError, signOut } from "./auth.js";
 import { getTeamInvites } from "./team.js";
 import { clearToolParams, getSalesforceStatus, readToolError } from "./tools.js";
 
-const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4, "#invite": 5 };
+const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4, "#invite": 5, "#launch": 6 };
 const modeFromHash = () => (window.location.hash === "#signin" ? "signin" : "signup");
 const stepFromHash = () => STEP_HASHES[window.location.hash] || 1;
 
@@ -77,8 +78,8 @@ export default function App() {
   };
 
   const handleInviteContinue = (savedInvites) => {
-    // TODO: advance to step 6 of 6 (Launch screen, Figma 28:429) once it is built.
     setInvites(savedInvites);
+    goTo(6, "#launch");
   };
 
   const handleSignOut = async () => {
@@ -99,6 +100,8 @@ export default function App() {
   let screen;
   if (!user) {
     screen = <Signup mode={mode} onSubmit={setUser} authError={authError} />;
+  } else if (step === 6) {
+    screen = <Launch about={about} areas={areas} tools={tools} />;
   } else if (step === 5) {
     screen = <TeamInvite initialInvites={invites} onContinue={handleInviteContinue} />;
   } else if (step === 4) {
