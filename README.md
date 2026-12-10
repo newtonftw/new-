@@ -53,3 +53,19 @@ The two social buttons run a standard OAuth 2.0 flow through Vercel functions in
 3. In Vercel > Settings > Environment Variables add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `SESSION_SECRET` (`openssl rand -base64 32`), then redeploy.
 
 Until these are set the buttons show a "not set up yet" message. Preview deployment URLs differ from the registered redirect URIs, so test on the production domain (or `vercel dev` with `APP_URL`). There is no user database: sign-up creates a 7 day session only.
+
+## HubSpot tool connection
+
+In the **Tools** onboarding step (`#tools`), **HubSpot** runs a real OAuth 2.0 flow through `api/tools/hubspot/`:
+
+- `GET /api/tools/hubspot/connect` starts the HubSpot OAuth flow
+- `GET /api/tools/hubspot/callback` exchanges the code, fetches the portal info, sets a signed `flex_hubspot` HttpOnly cookie, and redirects to `/#tools`
+- `GET /api/tools/hubspot/status` returns `{ connected, account }`
+- `POST /api/tools/hubspot/disconnect` clears the HubSpot cookie
+
+### HubSpot setup
+
+1. Create an app in your HubSpot Developer Account → Auth.
+2. Add the redirect URL: `https://new-ten-ebon-92.vercel.app/api/tools/hubspot/callback`
+3. Add `crm.objects.contacts.read` (and `oauth`) to the app's scopes, or set `HUBSPOT_SCOPES` in Vercel.
+4. Add `HUBSPOT_CLIENT_ID` and `HUBSPOT_CLIENT_SECRET` in Vercel → Settings → Environment Variables (alongside `SESSION_SECRET`), then redeploy.
