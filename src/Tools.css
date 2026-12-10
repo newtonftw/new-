@@ -99,6 +99,22 @@
   outline-offset: 2px;
 }
 
+.tool-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.tool-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f5c2be;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 13px;
+  line-height: 18px;
+}
+
 /* "Connected" is not in the Figma file; it is a light version of the same button. */
 .tool-btn--on {
   color: var(--text-strong);

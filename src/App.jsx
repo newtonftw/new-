@@ -6,6 +6,7 @@ import Signup from "./Signup.jsx";
 import Tools from "./Tools.jsx";
 import Welcome from "./Welcome.jsx";
 import { clearAuthParams, getSession, readAuthError, signOut } from "./auth.js";
+import { clearToolParams, getHubSpotStatus, readToolError } from "./tools.js";
 
 const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4 };
 const modeFromHash = () => (window.location.hash === "#signin" ? "signin" : "signup");
@@ -19,7 +20,9 @@ export default function App() {
   const [about, setAbout] = useState(null);
   const [areas, setAreas] = useState([]);
   const [tools, setTools] = useState([]);
+  const [hubspot, setHubspot] = useState({ connected: false, account: null });
   const [authError] = useState(() => readAuthError());
+  const [toolError] = useState(() => readToolError());
 
   // "#signin" shows the sign-in page; when signed in, "#about", "#automation" and "#tools" show steps 2 to 4 of onboarding.
   useEffect(() => {
@@ -33,10 +36,12 @@ export default function App() {
 
   useEffect(() => {
     clearAuthParams();
+    clearToolParams();
     let alive = true;
-    getSession().then((u) => {
+    Promise.all([getSession(), getHubSpotStatus()]).then(([u, hs]) => {
       if (!alive) return;
       setUser(u);
+      setHubspot(hs);
       setChecking(false);
     });
     return () => {
@@ -84,7 +89,15 @@ export default function App() {
   if (!user) {
     screen = <Signup mode={mode} onSubmit={setUser} authError={authError} />;
   } else if (step === 4) {
-    screen = <Tools connected={tools} onContinue={handleToolsContinue} />;
+    screen = (
+      <Tools
+        connected={tools}
+        hubspot={hubspot}
+        toolError={toolError}
+        onHubspotChange={setHubspot}
+        onContinue={handleToolsContinue}
+      />
+    );
   } else if (step === 3) {
     screen = <Automation selected={areas} onContinue={handleAutomationContinue} />;
   } else if (step === 2) {
