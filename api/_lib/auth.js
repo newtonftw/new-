@@ -163,9 +163,30 @@ function safeEqual(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
+export function signToken(data, maxAgeSeconds = SESSION_SECONDS) {
+  const payload = b64(JSON.stringify({ ...data, exp: Math.floor(Date.now() / 1000) + maxAgeSeconds }));
+  return `${payload}.${hmac(payload)}`;
+}
+
+export function verifyToken(raw) {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret || secret.length < 32 || !raw) return null;
+  const [payload, sig] = String(raw).split(".");
+  if (!payload || !sig || !safeEqual(sig, hmac(payload))) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+    if (!data.exp || data.exp < Math.floor(Date.now() / 1000)) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 export function createSessionCookie(req, user) {
-  const payload = b64(JSON.stringify({ ...user, exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS }));
-  return cookie(SESSION_COOKIE, `${payload}.${hmac(payload)}`, { maxAge: SESSION_SECONDS, secure: isSecure(req) });
+  return cookie(SESSION_COOKIE, signToken(user, SESSION_SECONDS), {
+    maxAge: SESSION_SECONDS,
+    secure: isSecure(req),
+  });
 }
 
 export function clearCookie(req, name) {
@@ -173,19 +194,9 @@ export function clearCookie(req, name) {
 }
 
 export function readSession(req) {
-  const secret = process.env.SESSION_SECRET;
-  if (!secret || secret.length < 32) return null;
-  const raw = parseCookies(req)[SESSION_COOKIE];
-  if (!raw) return null;
-  const [payload, sig] = raw.split(".");
-  if (!payload || !sig || !safeEqual(sig, hmac(payload))) return null;
-  try {
-    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    if (!data.exp || data.exp < Math.floor(Date.now() / 1000)) return null;
-    return { name: data.name, email: data.email, picture: data.picture || null, provider: data.provider };
-  } catch {
-    return null;
-  }
+  const data = verifyToken(parseCookies(req)[SESSION_COOKIE]);
+  if (!data) return null;
+  return { name: data.name, email: data.email, picture: data.picture || null, provider: data.provider };
 }
 
 export function newState() {
