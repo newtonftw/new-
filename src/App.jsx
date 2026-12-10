@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import About from "./About.jsx";
 import Automation from "./Automation.jsx";
+import Dashboard from "./Dashboard.jsx";
 import Fit from "./Fit.jsx";
 import Launch from "./Launch.jsx";
 import Signup from "./Signup.jsx";
@@ -11,7 +12,7 @@ import { clearAuthParams, getSession, readAuthError, signOut } from "./auth.js";
 import { getTeamInvites } from "./team.js";
 import { clearToolParams, getSalesforceStatus, readToolError } from "./tools.js";
 
-const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4, "#invite": 5, "#launch": 6 };
+const STEP_HASHES = { "#about": 2, "#automation": 3, "#tools": 4, "#invite": 5, "#launch": 6, "#dashboard": 7 };
 const modeFromHash = () => (window.location.hash === "#signin" ? "signin" : "signup");
 const stepFromHash = () => STEP_HASHES[window.location.hash] || 1;
 
@@ -100,8 +101,10 @@ export default function App() {
   let screen;
   if (!user) {
     screen = <Signup mode={mode} onSubmit={setUser} authError={authError} />;
+  } else if (step === 7) {
+    screen = <Dashboard user={user} about={about} />;
   } else if (step === 6) {
-    screen = <Launch about={about} areas={areas} tools={tools} />;
+    screen = <Launch about={about} areas={areas} tools={tools} onLaunch={() => goTo(7, "#dashboard")} />;
   } else if (step === 5) {
     screen = <TeamInvite initialInvites={invites} onContinue={handleInviteContinue} />;
   } else if (step === 4) {
