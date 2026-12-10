@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import About from "./About.jsx";
+import Automation from "./Automation.jsx";
 import Fit from "./Fit.jsx";
 import Signup from "./Signup.jsx";
 import Welcome from "./Welcome.jsx";
 import { clearAuthParams, getSession, readAuthError, signOut } from "./auth.js";
 
+const STEP_HASHES = { "#about": 2, "#automation": 3 };
 const modeFromHash = () => (window.location.hash === "#signin" ? "signin" : "signup");
-const stepFromHash = () => (window.location.hash === "#about" ? 2 : 1);
+const stepFromHash = () => STEP_HASHES[window.location.hash] || 1;
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -14,9 +16,10 @@ export default function App() {
   const [mode, setMode] = useState(modeFromHash);
   const [step, setStep] = useState(stepFromHash);
   const [about, setAbout] = useState(null);
+  const [areas, setAreas] = useState([]);
   const [authError] = useState(() => readAuthError());
 
-  // "#signin" shows the sign-in page; when signed in, "#about" shows step 2 of onboarding.
+  // "#signin" shows the sign-in page; when signed in, "#about" and "#automation" show steps 2 and 3 of onboarding.
   useEffect(() => {
     const onHash = () => {
       setMode(modeFromHash());
@@ -39,41 +42,45 @@ export default function App() {
     };
   }, []);
 
-  const handleContinueWelcome = () => {
-    setStep(2);
-    if (window.location.hash !== "#about") {
-      window.location.hash = "#about";
-    }
+  const goTo = (n, hash) => {
+    setStep(n);
+    if (window.location.hash !== hash) window.location.hash = hash;
   };
 
   const handleAboutContinue = (data) => {
-    // TODO: send onboarding profile to backend and advance to step 3 of 6 (Automation options).
+    // TODO: send the onboarding profile to a backend.
     setAbout(data);
+    goTo(3, "#automation");
+  };
+
+  const handleAutomationContinue = (picked) => {
+    // TODO: send the chosen areas to a backend and advance to step 4 of 6 (Tools, Figma 21:762) once it is built.
+    setAreas(picked);
   };
 
   const handleSignOut = async () => {
     await signOut();
     setUser(null);
     setAbout(null);
+    setAreas([]);
     setStep(1);
-    if (window.location.hash === "#about") {
+    if (STEP_HASHES[window.location.hash]) {
       window.history.replaceState({}, "", window.location.pathname + window.location.search);
     }
   };
 
   if (checking) return null;
 
-  return (
-    <Fit>
-      {user ? (
-        step === 2 ? (
-          <About initialValues={about} onContinue={handleAboutContinue} />
-        ) : (
-          <Welcome user={user} onContinue={handleContinueWelcome} onSignOut={handleSignOut} />
-        )
-      ) : (
-        <Signup mode={mode} onSubmit={setUser} authError={authError} />
-      )}
-    </Fit>
-  );
+  let screen;
+  if (!user) {
+    screen = <Signup mode={mode} onSubmit={setUser} authError={authError} />;
+  } else if (step === 3) {
+    screen = <Automation selected={areas} onContinue={handleAutomationContinue} />;
+  } else if (step === 2) {
+    screen = <About initialValues={about} onContinue={handleAboutContinue} />;
+  } else {
+    screen = <Welcome user={user} onContinue={() => goTo(2, "#about")} onSignOut={handleSignOut} />;
+  }
+
+  return <Fit>{screen}</Fit>;
 }

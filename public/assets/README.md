@@ -27,3 +27,13 @@ file (page "Onboarding Screens").
 | `line-v-short.svg` | Vertical dotted connector (15:72) |
 | `line-h-short.svg` | Horizontal dotted connector (15:103 / 15:104) |
 | `line-bracket-top.svg`, `line-bracket-bottom.svg` | Dotted bracket connectors (15:105, 15:113) |
+
+## Automation options screen (19:510)
+
+| File | Figma layer (node id) |
+| --- | --- |
+| `icon-tag.svg`, `icon-megaphone.svg`, `icon-support.svg`, `icon-chart.svg`, `icon-people.svg`, `icon-card.svg` | Card and tile icons (19:613, 19:627, 20:635, 20:643, 20:651, 20:661) |
+| `icon-webhook.svg` | `keyline-icons:webhook-fill` (21:697) |
+| `icon-signal.svg` | `andrsrxn:signal-status-high-filled` (21:720) |
+| `opt-line-top.svg`, `opt-line-bottom.svg` | Dotted bracket connectors (19:579, 21:747) |
+| `opt-link-v.svg`, `opt-link-h.svg` | Dotted link pairs (21:705, 21:709) |
