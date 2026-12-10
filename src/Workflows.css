@@ -1,0 +1,364 @@
+/* Dashboard - Workflow (1440x1024 Figma frame 66:403). */
+
+.wf-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.wf-content {
+  padding: 20px 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Toolbar */
+
+.wf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wf-tab {
+  height: 34px;
+  padding: 0 12px;
+  background: var(--white);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: -0.15px;
+  color: var(--text-strong);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.wf-tab:hover {
+  background: #f5f5f5;
+}
+
+.wf-tab--active {
+  background: var(--text-strong);
+  border-color: #b7b7b7;
+  color: var(--white);
+  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.25);
+}
+
+.wf-tab--active:hover {
+  background: #1a1a1a;
+}
+
+.wf-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wf-search {
+  width: 220px;
+  max-width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.wf-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-strong);
+}
+
+.wf-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.wf-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 2px;
+  background: var(--white);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+}
+
+.wf-view-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+
+.wf-view-btn--active {
+  background: #ececec;
+}
+
+.wf-filter-btn {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--white);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: -0.15px;
+  color: #6a6a6a;
+}
+
+/* Grid & Cards */
+
+.wf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wf-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 224px;
+}
+
+.wf-card--create {
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-style: dashed;
+  border-color: #dcdcdc;
+  background: var(--white);
+}
+
+.wf-create-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wf-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: -0.15px;
+}
+
+.wf-btn--secondary {
+  background: var(--white);
+  border: 1px solid var(--border-card);
+  color: var(--text-strong);
+}
+
+.wf-btn--primary {
+  background: var(--text-strong);
+  border: 1px solid #b7b7b7;
+  color: var(--white);
+  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.25);
+}
+
+.wf-create-hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.wf-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wf-card__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wf-card__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.wf-card__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.021px;
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wf-card__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.02px;
+  color: var(--text-muted);
+}
+
+.wf-card__tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wf-tag {
+  padding: 4px 8px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-muted);
+}
+
+.wf-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.wf-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wf-stat--right {
+  text-align: right;
+}
+
+.wf-stat__label {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-muted);
+}
+
+.wf-stat__val {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.wf-stat__val--green {
+  color: #4db885;
+}
+
+.wf-stat__val--orange {
+  color: #e67e22;
+}
+
+/* Footer Pagination */
+
+.wf-footer {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px 0 20px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+}
+
+.wf-footer__count {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: #a1a1a1;
+}
+
+.wf-footer__count strong {
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.wf-footer__pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wf-page-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+}
+
+.wf-page-btn__next {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 1100px) {
+  .wf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .wf-grid {
+    grid-template-columns: 1fr;
+  }
+}
