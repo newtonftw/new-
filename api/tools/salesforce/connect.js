@@ -1,0 +1,45 @@
+// GET /api/tools/salesforce/connect: redirects the visitor to Salesforce's OAuth consent screen.
+import {
+  STATE_SECONDS,
+  addCookies,
+  cookie,
+  getOrigin,
+  isSecure,
+  newState,
+  redirect,
+  requestOrigin,
+} from "../../_lib/auth.js";
+import {
+  SALESFORCE_STATE_COOKIE,
+  isSalesforceConfigured,
+  salesforceErrorRedirect,
+  salesforceLoginUrl,
+  salesforceRedirectUri,
+  salesforceScopes,
+} from "../../_lib/salesforce.js";
+
+export default function handler(req, res) {
+  const canonical = getOrigin(req);
+  if (canonical !== requestOrigin(req)) {
+    return redirect(res, `${canonical}/api/tools/salesforce/connect`);
+  }
+
+  if (!isSalesforceConfigured()) {
+    return salesforceErrorRedirect(res, "not_configured");
+  }
+
+  const state = newState();
+  addCookies(res, [
+    cookie(SALESFORCE_STATE_COOKIE, state, { maxAge: STATE_SECONDS, secure: isSecure(req) }),
+  ]);
+
+  const params = new URLSearchParams({
+    response_type: "code",
+    client_id: process.env.SALESFORCE_CLIENT_ID,
+    redirect_uri: salesforceRedirectUri(req),
+    scope: salesforceScopes(),
+    state,
+  });
+
+  redirect(res, `${salesforceLoginUrl()}/services/oauth2/authorize?${params}`);
+}
