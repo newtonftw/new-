@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./Dashboard.css";
 import Analytics, { ANALYTICS_TABS } from "./Analytics.jsx";
 import Workflows from "./Workflows.jsx";
+import Executions from "./Executions.jsx";
 import { asset } from "./assets.js";
 
 const dashIcon = (name) => asset(`dash/${name}`);
@@ -343,6 +344,8 @@ export default function Dashboard({ user, about }) {
           />
         ) : activeNav === "workflows" ? (
           <Workflows globalSearch={search} />
+        ) : activeNav === "executions" ? (
+          <Executions globalSearch={search} />
         ) : (
         <main className="dash-content">
           <section className="dash-kpis" aria-label="Key metrics">
@@ -501,7 +504,11 @@ export default function Dashboard({ user, about }) {
           <section className="dash-card dash-execs" aria-label="Recent executions">
             <div className="dash-card__head">
               <h2>Recent Executions</h2>
-              <button type="button" className="dash-pill-select dash-pill-select--dark">
+              <button
+                type="button"
+                className="dash-pill-select dash-pill-select--dark"
+                onClick={() => setActiveNav("executions")}
+              >
                 <span>View All Executions</span>
                 <img className="dash-chev" src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
               </button>
