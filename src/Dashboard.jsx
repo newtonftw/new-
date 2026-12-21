@@ -5,6 +5,7 @@ import Workflows from "./Workflows.jsx";
 import Executions from "./Executions.jsx";
 import Schedules from "./Schedules.jsx";
 import Templates from "./Templates.jsx";
+import TemplateModal from "./TemplateModal.jsx";
 import { asset } from "./assets.js";
 
 const dashIcon = (name) => asset(`dash/${name}`);
@@ -170,6 +171,7 @@ export default function Dashboard({ user, about }) {
   const [activeNav, setActiveNav] = useState("overview");
   const [analyticsMetric, setAnalyticsMetric] = useState("ai-cost");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [showTemplateModal, setShowTemplateModal] = useState(false);
   const [search, setSearch] = useState("");
   const [activeDay, setActiveDay] = useState("Nov 15");
   const [modelPeriod, setModelPeriod] = useState("This Week");
@@ -336,7 +338,11 @@ export default function Dashboard({ user, about }) {
               <span>Oct 24 - Nov 24, 2026</span>
               <img className="dash-chev" src={dashIcon("chevron-down.svg")} alt="" width="14" height="14" />
             </button>
-            <button type="button" className="dash-create-btn">
+            <button
+              type="button"
+              className="dash-create-btn"
+              onClick={() => setShowTemplateModal(true)}
+            >
               <img src={dashIcon("plus-white.svg")} alt="" width="12" height="12" />
               <span>Create workflow</span>
               <img className="dash-chev" src={dashIcon("chevron-white.svg")} alt="" width="14" height="14" />
@@ -575,6 +581,12 @@ export default function Dashboard({ user, about }) {
         </main>
         )}
       </div>
+      {showTemplateModal && (
+        <TemplateModal
+          onClose={() => setShowTemplateModal(false)}
+          onContinue={() => setShowTemplateModal(false)}
+        />
+      )}
     </div>
   );
 }
