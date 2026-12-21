@@ -7,6 +7,8 @@ import Schedules from "./Schedules.jsx";
 import Templates from "./Templates.jsx";
 import TemplateModal from "./TemplateModal.jsx";
 import NameWorkflowModal from "./NameWorkflowModal.jsx";
+import TriggerModal from "./TriggerModal.jsx";
+import WorkflowBuilder from "./WorkflowBuilder.jsx";
 import { asset } from "./assets.js";
 
 const dashIcon = (name) => asset(`dash/${name}`);
@@ -173,6 +175,7 @@ export default function Dashboard({ user, about }) {
   const [analyticsMetric, setAnalyticsMetric] = useState("ai-cost");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [createStep, setCreateStep] = useState(null);
+  const [workflowName, setWorkflowName] = useState("Lead Scoring & CRM Push");
   const [search, setSearch] = useState("");
   const [activeDay, setActiveDay] = useState("Nov 15");
   const [modelPeriod, setModelPeriod] = useState("This Week");
@@ -295,6 +298,16 @@ export default function Dashboard({ user, about }) {
       </aside>
 
       <div className="dash-main">
+        {activeNav === "builder" ? (
+          <WorkflowBuilder
+            workflowName={workflowName}
+            onBack={() => {
+              setActiveNav("workflows");
+              setSidebarCollapsed(false);
+            }}
+          />
+        ) : (
+        <>
         <header className="dash-header">
           <div className="dash-header__left">
             {activeNav === "templates" ? (
@@ -585,6 +598,8 @@ export default function Dashboard({ user, about }) {
           </section>
         </main>
         )}
+        </>
+        )}
       </div>
       {createStep === "template" && (
         <TemplateModal
@@ -596,7 +611,21 @@ export default function Dashboard({ user, about }) {
         <NameWorkflowModal
           onClose={() => setCreateStep(null)}
           onBack={() => setCreateStep("template")}
-          onContinue={() => setCreateStep(null)}
+          onContinue={(data) => {
+            if (data?.name?.trim()) setWorkflowName(data.name.trim());
+            setCreateStep("trigger");
+          }}
+        />
+      )}
+      {createStep === "trigger" && (
+        <TriggerModal
+          onClose={() => setCreateStep(null)}
+          onBack={() => setCreateStep("name")}
+          onContinue={() => {
+            setCreateStep(null);
+            setActiveNav("builder");
+            setSidebarCollapsed(true);
+          }}
         />
       )}
     </div>
