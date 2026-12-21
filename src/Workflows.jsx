@@ -118,7 +118,7 @@ const FILTER_TABS = [
   { id: "draft", label: "Draft (1)" },
 ];
 
-export default function Workflows({ globalSearch }) {
+export default function Workflows({ globalSearch, onUseTemplate, onCreateNew }) {
   const [statusFilter, setStatusFilter] = useState("all");
   const [localSearch, setLocalSearch] = useState("");
   const [viewMode, setViewMode] = useState("grid");
@@ -203,10 +203,10 @@ export default function Workflows({ globalSearch }) {
           {viewMode === "grid" && (
             <article className="wf-card wf-card--create">
               <div className="wf-create-actions">
-                <button type="button" className="wf-btn wf-btn--secondary">
+                <button type="button" className="wf-btn wf-btn--secondary" onClick={onUseTemplate}>
                   Use template
                 </button>
-                <button type="button" className="wf-btn wf-btn--primary">
+                <button type="button" className="wf-btn wf-btn--primary" onClick={onCreateNew}>
                   Create New
                 </button>
               </div>
