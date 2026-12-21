@@ -6,6 +6,7 @@ import Executions from "./Executions.jsx";
 import Schedules from "./Schedules.jsx";
 import Templates from "./Templates.jsx";
 import TemplateModal from "./TemplateModal.jsx";
+import NameWorkflowModal from "./NameWorkflowModal.jsx";
 import { asset } from "./assets.js";
 
 const dashIcon = (name) => asset(`dash/${name}`);
@@ -171,7 +172,7 @@ export default function Dashboard({ user, about }) {
   const [activeNav, setActiveNav] = useState("overview");
   const [analyticsMetric, setAnalyticsMetric] = useState("ai-cost");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [showTemplateModal, setShowTemplateModal] = useState(false);
+  const [createStep, setCreateStep] = useState(null);
   const [search, setSearch] = useState("");
   const [activeDay, setActiveDay] = useState("Nov 15");
   const [modelPeriod, setModelPeriod] = useState("This Week");
@@ -341,7 +342,7 @@ export default function Dashboard({ user, about }) {
             <button
               type="button"
               className="dash-create-btn"
-              onClick={() => setShowTemplateModal(true)}
+              onClick={() => setCreateStep("template")}
             >
               <img src={dashIcon("plus-white.svg")} alt="" width="12" height="12" />
               <span>Create workflow</span>
@@ -581,10 +582,17 @@ export default function Dashboard({ user, about }) {
         </main>
         )}
       </div>
-      {showTemplateModal && (
+      {createStep === "template" && (
         <TemplateModal
-          onClose={() => setShowTemplateModal(false)}
-          onContinue={() => setShowTemplateModal(false)}
+          onClose={() => setCreateStep(null)}
+          onContinue={() => setCreateStep("name")}
+        />
+      )}
+      {createStep === "name" && (
+        <NameWorkflowModal
+          onClose={() => setCreateStep(null)}
+          onBack={() => setCreateStep("template")}
+          onContinue={() => setCreateStep(null)}
         />
       )}
     </div>
