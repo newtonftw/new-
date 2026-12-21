@@ -3,6 +3,7 @@ import "./Dashboard.css";
 import Analytics, { ANALYTICS_TABS } from "./Analytics.jsx";
 import Workflows from "./Workflows.jsx";
 import Executions from "./Executions.jsx";
+import Schedules from "./Schedules.jsx";
 import { asset } from "./assets.js";
 
 const dashIcon = (name) => asset(`dash/${name}`);
@@ -346,6 +347,8 @@ export default function Dashboard({ user, about }) {
           <Workflows globalSearch={search} />
         ) : activeNav === "executions" ? (
           <Executions globalSearch={search} />
+        ) : activeNav === "schedules" ? (
+          <Schedules globalSearch={search} />
         ) : (
         <main className="dash-content">
           <section className="dash-kpis" aria-label="Key metrics">
