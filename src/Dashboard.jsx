@@ -4,6 +4,7 @@ import Analytics, { ANALYTICS_TABS } from "./Analytics.jsx";
 import Workflows from "./Workflows.jsx";
 import Executions from "./Executions.jsx";
 import Schedules from "./Schedules.jsx";
+import Templates from "./Templates.jsx";
 import { asset } from "./assets.js";
 
 const dashIcon = (name) => asset(`dash/${name}`);
@@ -293,31 +294,37 @@ export default function Dashboard({ user, about }) {
       <div className="dash-main">
         <header className="dash-header">
           <div className="dash-header__left">
-            {activeNav === "analytics" && (
-              <div className="dash-crumb">
-                <button
-                  type="button"
-                  className="dash-icon-btn"
-                  aria-label="Back to Overview"
-                  onClick={() => setActiveNav("overview")}
-                >
-                  <img src={dashIcon("arrow-back.svg")} alt="" width="18" height="18" />
-                </button>
-                <span className="dash-crumb__text">
-                  Analytics / {(ANALYTICS_TABS.find((t) => t.id === analyticsMetric) || ANALYTICS_TABS[3]).label}
-                </span>
-              </div>
+            {activeNav === "templates" ? (
+              <h1 className="dash-header__title">Templates</h1>
+            ) : (
+              <>
+                {activeNav === "analytics" && (
+                  <div className="dash-crumb">
+                    <button
+                      type="button"
+                      className="dash-icon-btn"
+                      aria-label="Back to Overview"
+                      onClick={() => setActiveNav("overview")}
+                    >
+                      <img src={dashIcon("arrow-back.svg")} alt="" width="18" height="18" />
+                    </button>
+                    <span className="dash-crumb__text">
+                      Analytics / {(ANALYTICS_TABS.find((t) => t.id === analyticsMetric) || ANALYTICS_TABS[3]).label}
+                    </span>
+                  </div>
+                )}
+                <label className="dash-search">
+                  <img src={dashIcon("search.svg")} alt="" width="16" height="16" />
+                  <input
+                    type="search"
+                    placeholder="Search"
+                    aria-label={activeNav === "analytics" ? "Search analytics" : "Search executions"}
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                  />
+                </label>
+              </>
             )}
-            <label className="dash-search">
-              <img src={dashIcon("search.svg")} alt="" width="16" height="16" />
-              <input
-                type="search"
-                placeholder="Search"
-                aria-label={activeNav === "analytics" ? "Search analytics" : "Search executions"}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </label>
           </div>
 
           <div className="dash-header__actions">
@@ -349,6 +356,8 @@ export default function Dashboard({ user, about }) {
           <Executions globalSearch={search} />
         ) : activeNav === "schedules" ? (
           <Schedules globalSearch={search} />
+        ) : activeNav === "templates" ? (
+          <Templates globalSearch={search} />
         ) : (
         <main className="dash-content">
           <section className="dash-kpis" aria-label="Key metrics">
