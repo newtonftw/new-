@@ -2,10 +2,9 @@
 
 .sc-content {
   padding: 20px 24px 24px 20px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 292px;
+  display: flex;
+  flex-direction: column-reverse;
   gap: 16px;
-  align-items: start;
 }
 
 /* Calendar Card */
@@ -240,9 +239,9 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
 }
 
 .sc-item {
@@ -321,7 +320,13 @@
 }
 
 @media (max-width: 1100px) {
-  .sc-content {
+  .sc-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .sc-list {
     grid-template-columns: 1fr;
   }
 }
