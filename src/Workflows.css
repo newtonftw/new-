@@ -155,12 +155,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
-  padding: 20px;
+  gap: 18px;
+  padding: 24px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 10px;
-  min-height: 224px;
+  min-height: 256px;
 }
 
 .wf-card--create {
@@ -179,12 +179,12 @@
 }
 
 .wf-btn {
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
   font-weight: 500;
-  font-size: 12px;
-  line-height: 14px;
+  font-size: 13px;
+  line-height: 16px;
   letter-spacing: -0.15px;
 }
 
@@ -203,8 +203,8 @@
 
 .wf-create-hint {
   margin: 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--text-muted);
   text-align: center;
 }
@@ -225,8 +225,8 @@
 
 .wf-card__icon {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
   border-radius: 8px;
@@ -235,9 +235,9 @@
 .wf-card__title {
   margin: 0;
   font-weight: 500;
-  font-size: 14px;
-  line-height: 18px;
-  letter-spacing: -0.021px;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.024px;
   color: var(--text-strong);
   white-space: nowrap;
   overflow: hidden;
@@ -246,8 +246,8 @@
 
 .wf-card__desc {
   margin: 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
   letter-spacing: -0.02px;
   color: var(--text-muted);
 }
@@ -260,11 +260,11 @@
 }
 
 .wf-tag {
-  padding: 4px 8px;
+  padding: 5px 10px;
   background: #f5f5f5;
-  border-radius: 5px;
-  font-size: 11px;
-  line-height: 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 16px;
   color: var(--text-muted);
 }
 
@@ -272,7 +272,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 
@@ -287,14 +287,14 @@
 }
 
 .wf-stat__label {
-  font-size: 11px;
-  line-height: 14px;
+  font-size: 12px;
+  line-height: 16px;
   color: var(--text-muted);
 }
 
 .wf-stat__val {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 500;
   color: var(--text-strong);
 }
