@@ -358,7 +358,11 @@ export default function Dashboard({ user, about }) {
             search={search}
           />
         ) : activeNav === "workflows" ? (
-          <Workflows globalSearch={search} />
+          <Workflows
+            globalSearch={search}
+            onUseTemplate={() => setCreateStep("template")}
+            onCreateNew={() => setCreateStep("name")}
+          />
         ) : activeNav === "executions" ? (
           <Executions globalSearch={search} />
         ) : activeNav === "schedules" ? (
